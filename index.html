@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIDI GOOD BURGERS</title>
+  <meta name="description" content="DIDI GOOD — handcrafted burgers, crispy sides, and dreamy shakes.">
+  <style>
+    *{
+        box-sizing:border-box;
+        margin:0;
+        padding:0;
+        font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial
+    }
+    html,body{
+        height:100%;
+        background: linear-gradient(180deg,#120e0c 0%, #1b1410 100%);
+        color:#fff;
+    }
+    a{
+        color:inherit
+    }
+    .wrap{
+        max-width:1200px;
+        margin:0 auto;
+        padding:30px
+    }
+    header{
+        position:fixed;
+        top:0;
+        z-index:999;
+        padding:2px 0;
+        background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.15));
+        backdrop-filter: blur(6px); 
+        width: 100%;
+    }
+    .nav{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:20px
+    }
+    .brand{
+        display:flex;
+        align-items:center;
+        gap:1px
+    }
+    .brand img{
+        height:82px;
+        width:87px;
+        border-radius:10px;
+        object-fit:cover;
+        box-shadow:0 6px 18px rgba(0,0,0,0.6)
+    }
+    .brand h1{
+        font-size:1.2rem;
+        letter-spacing:0.6px;
+        color:#fff7f1
+    }
+    nav a{
+        margin-left:18px;
+        padding:8px 12px;
+        border-radius:12px;
+        text-decoration:none;
+        color:#fff7f1;
+        opacity:0.9
+    }
+    nav a.active,nav a:hover{
+        background:#e76d16;
+        color:#fff
+    }
+
+    .hero{
+        display:flex;
+        align-items:center;
+        gap:40px;
+        padding:90px 0;
+    }
+    .hero-left{
+        flex:1;
+        max-width:640px;
+    }
+    .kicker{
+        display:inline-block;
+        background:rgba(255,255,255,0.06);
+        padding:6px 10px;
+        border-radius:900px;
+        color:#e76d16;
+        font-weight:600;
+        margin-bottom:18px
+    }
+    .hero-left h2{
+        font-size:3rem;
+        line-height:1.02;
+        margin-bottom:16px;
+        color:#fff
+    }
+    .hero-left p{
+        color:#7a6a5a;
+        font-size:1.05rem;
+        margin-bottom:22px
+    }
+    .cta{
+        background:#e76d16;
+        color:#fff;
+        padding:12px 22px;
+        border-radius:999px;
+        text-decoration:none;
+        font-weight:700;
+        display:inline-block
+    }
+    .hero-right{
+        flex:1;
+        position:relative;
+        display:flex;
+        justify-content:center;
+    }
+    .burger-card{
+        width:520px;
+        max-width:90%;
+        border-radius:30px;
+        padding:28px;
+        background:linear-gradient(180deg,#2b1d15, #1a120d);
+        box-shadow:0 30px 80px rgba(0,0,0,0.7);
+        position:relative;overflow:visible;
+        animation: float 3s ease-in-out infinite;
+    }
+    .burger-card img{
+        width:100%;
+        display:block;
+        border-radius:20px;
+        animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+      
+    .smoke-canvas{
+        position:absolute;
+        inset:0;width:100%;
+        height:100%;
+        pointer-events:none
+    }
+
+    /* ABOUT */
+    .about{display:flex;gap:40px;margin:80px 0;align-items:center;animation: float 3s ease-in-out infinite;}
+    .about img{
+        width:480px;
+        max-width:48%;
+        border-radius:20px;
+        box-shadow:0 10px 40px rgba(0,0,0,0.6)
+    }
+    .about .about-text{flex:1;color:#fff7f1}
+    .about h3{font-size:1.8rem;margin-bottom:12px}
+    .about p{color:#7a6a5a;line-height:1.7}
+
+    /* MENU */
+    .menu{padding:80px 0}
+    .menu .filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+    .filters button{background:transparent;border:1px solid rgba(255,255,255,0.08);padding:8px 14px;border-radius:12px;color:#fff7f1;cursor:pointer}
+    .filters button.active{background:#e76d16;border-color:#e76d16}
+    .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+    .item{background:linear-gradient(180deg,#2b1d15, #261511);padding:18px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.6);transition:transform .28s ease, box-shadow .28s ease}
+    .item:hover{transform:translateY(-8px);box-shadow:0 18px 60px rgba(0,0,0,0.7)}
+    .item img{width:100%;border-radius:12px;margin-bottom:12px}
+    .item h4{margin-bottom:8px}
+    .price{color:#e76d16;font-weight:800}
+
+    /* SPECIALS */
+    .specials{margin:80px 0;padding:60px;border-radius:20px;background:linear-gradient(180deg,#1a0f0c,#120a08);box-shadow:0 20px 60px rgba(0,0,0,0.6);animation: float 3s ease-in-out infinite}
+    .specials .highlight{display:flex;gap:24px;align-items:center}
+    .specials .highlight img{width:380px;max-width:44%;border-radius:16px}
+    .specials .highlight .info h3{font-size:1.8rem;margin-bottom:8px}
+    .specials p{color:#7a6a5a}
+
+    /* GALLERY */
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .gallery-grid img{width:100%;height:200px;object-fit:cover;border-radius:12px}
+
+    /* TESTIMONIALS */
+    .testimonials{margin:80px 0;padding:60px;border-radius:18px;background:rgba(255,255,255,0.02)}
+    .testimonial{padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));margin-bottom:12px}
+
+    /* CONTACT */
+    .contact{margin:80px 0;padding:60px;border-radius:16px;background:linear-gradient(180deg,#120a08,#0b0705)}
+
+    footer{padding:30px 0;text-align:center;color:#fff7f1}
+
+    @media (max-width:900px){
+      .hero{flex-direction:column;gap:20px;padding:60px 0}
+      .about{flex-direction:column}
+      .specials .highlight{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+       <h1>DIDI</h1>
+        <img src="burgerlogo.png" alt="Grill & Glory">
+       <h1>GOOD</h1>
+      </div>
+      <nav>
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#specials">Specials</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section id="hero" class="hero">
+      <div class="hero-left">
+        <div class="kicker">Fresh off the Grill</div>
+        <h2>DIDI  GOOD — Handcrafted Burgers, Legendary Sides</h2>
+        <p>We source local meats, toast our buns, and stack flavors like a masterpiece. From spicy stacks to plant-based pride, every bite tells a story.</p>
+        <a class="cta" href="#menu">View Menu</a>
+      </div>
+      <div class="hero-right">
+        <div class="burger-card">
+          <canvas class="smoke-canvas" width="520" height="360"></canvas>
+          <img src="Juicy_Burger-removebg-preview.png" alt="Juicy Burger">
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+      <img src="grillmaster.jpeg" alt="Grill Master">
+      <div class="about-text">
+        <h3>History Of DIDI GOOD</h3>
+        <p>Born from late-night cravings and backyard barbecues, Grill & Glory grew from a single food truck to a community favorite. We believe in flame, patience, and seasoning that sings.</p>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu" class="menu">
+      <h3>Menu</h3>
+      <div class="filters" role="tablist">
+        <button data-filter="all" class="active">All</button>
+        <button data-filter="classic">Classic</button>
+        <button data-filter="spicy">Spicy</button>
+        <button data-filter="vegan">Vegan</button>
+        <button data-filter="sides">Sides</button>
+      </div>
+
+      <div class="menu-grid">
+       
+        <div class="item classic">
+          <img src="doublecheeseburger.jpeg" alt="Double Cheese Burger">
+          <h4>Double Cheese Deluxe</h4>
+          <p class="desc">Two patties, melted cheddar, house pickles, secret sauce.</p>
+          <div class="price">$9.50</div>
+        </div>
+        
+        <div class="item spicy">
+          <img src="spicyburger.jpeg" alt="Spicy Burger">
+          <h4>Firecracker</h4>
+          <p class="desc">Pepper-jack, chili mayo, jalapeño slaw — for those who like it hot.</p>
+          <div class="price">$10.00</div>
+        </div>
+        
+        <div class="item vegan">
+          <img src="veganburger.jpeg" alt="Vegan Burger">
+          <h4>Garden Stack (V)</h4>
+          <p class="desc">Grilled plant patty, smoky aioli, avocado, arugula.</p>
+          <div class="price">$9.00</div>
+        </div>
+        
+        <div class="item sides">
+          <img src="fries.jpeg" alt="Fries">
+          <h4>Crispy Fries</h4>
+          <p class="desc">Golden, salted, addictive.</p>
+          <div class="price">$3.50</div>
+        </div>
+        
+        <div class="item sides">
+          <img src="onionrings.jpeg" alt="Onion Rings">
+          <h4>Onion Rings</h4>
+          <p class="desc">Thick-cut, beer-battered perfection.</p>
+          <div class="price">$4.00</div>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- SPECIALS -->
+    <section id="specials" class="specials">
+     
+      <div class="highlight">
+        <img src="burger_month.jpeg" alt="Burger of the Month">
+        <div class="info">
+          <h3>Burger of the Month: DIDI GOOD COMBO</h3>
+          <p>Smoked brisket patty, caramelized onions, smoked gouda, mole butter — a slow-cooked symphony.</p>
+          <p><strong>Available all month for $12.00</strong></p>
+        </div>
+      </div>
+      
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="gallery">
+      <h3>Gallery</h3>
+      <div class="gallery-grid">
+        <img src="grillshot.jpeg" alt="Grill Shot">
+        <img src="buns.jpeg" alt="Buns">
+        <img src="plating.jpeg" alt="Plating">
+        <img src="shake.jpeg" alt="Shake">
+        <img src="team" alt="Team">
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="testimonials">
+      <h3>What People Say</h3>
+      <div class="testimonial">"Best burger I've ever had — the smoke is unreal." — Aisha</div>
+      <div class="testimonial">"Fries were addictive. Came back the next day." — Marcus</div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <h3>Visit Us</h3>
+      <p>123 Angel Fm, Adoato — Open daily 11am–11pm</p>
+      <p><a href="mailto:hello@didigoodburgersandgrill.com">hello@grillandglory.com</a> · <a href="#">@grillandglory</a></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">&copy; 2025 DIDI GOOD · All rights reserved</div>
+  </footer>
+
+  <script>
+    // burger.js lite — smoke canvas + simple filters + smooth nav highlight
+    (function(){
+      // Smooth scroll for nav links
+      document.querySelectorAll('nav a').forEach(link => {
+        link.addEventListener('click', e => {
+          e.preventDefault();
+          const id = link.getAttribute('href');
+          document.querySelector(id).scrollIntoView({behavior:'smooth'});
+        });
+      });
+
+      // Menu filters
+      const buttons = document.querySelectorAll('.filters button');
+      const items = document.querySelectorAll('.menu-grid .item');
+      buttons.forEach(btn => btn.addEventListener('click', () => {
+        buttons.forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        items.forEach(it => {
+          if(f==='all') it.style.display='block';
+          else it.style.display = it.classList.contains(f) ? 'block' : 'none';
+        });
+      }));
+
+      // Nav highlight on scroll
+      const sections = document.querySelectorAll('main section');
+      const navLinks = document.querySelectorAll('nav a');
+      window.addEventListener('scroll', ()=>{
+        let current = '';
+        sections.forEach(s=>{
+          const top = s.offsetTop - 120;
+          if(pageYOffset >= top) current = s.id;
+        });
+        navLinks.forEach(link=>{
+          link.classList.toggle('active', link.getAttribute('href') === '#'+current);
+        });
+      });
+
+      // Simple smoke effect on canvas
+      const canvas = document.querySelector('.smoke-canvas');
+      if(canvas){
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width = canvas.offsetWidth || 520;
+        const h = canvas.height = canvas.offsetHeight || 360;
+        const particles = [];
+        function spawn(){
+          particles.push({x: w*0.6 + (Math.random()-0.5)*60, y: h-40, size: 6 + Math.random()*20, alpha:0.7, speed: 0.4 + Math.random()*0.8});
+        }
+        function draw(){
+          ctx.clearRect(0,0,w,h);
+          for(let i=particles.length-1;i>=0;i--){
+            const p = particles[i];
+            ctx.beginPath();
+            ctx.fillStyle = 'rgba(255,255,255,'+ (p.alpha*0.2) +')';
+            ctx.ellipse(p.x, p.y, p.size, p.size*0.6, 0, 0, Math.PI*2);
+            ctx.fill();
+            p.y -= p.speed;
+            p.size *= 0.995;
+            p.alpha -= 0.002;
+            if(p.alpha <= 0.01) particles.splice(i,1);
+          }
+          requestAnimationFrame(draw);
+        }
+        setInterval(spawn, 300);
+        draw();
+      }
+    })();
+  </script>
+</body>
+</html>
