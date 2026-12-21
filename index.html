@@ -3,407 +3,215 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DIDI GOOD BURGERS</title>
-  <meta name="description" content="DIDI GOOD — handcrafted burgers, crispy sides, and dreamy shakes.">
-  <style>
-    *{
-        box-sizing:border-box;
-        margin:0;
-        padding:0;
-        font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial
-    }
-    html,body{
-        height:100%;
-        background: linear-gradient(180deg,#120e0c 0%, #1b1410 100%);
-        color:#fff;
-    }
-    a{
-        color:inherit
-    }
-    .wrap{
-        max-width:1200px;
-        margin:0 auto;
-        padding:30px
-    }
-    header{
-        position:fixed;
-        top:0;
-        z-index:999;
-        padding:2px 0;
-        background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.15));
-        backdrop-filter: blur(6px); 
-        width: 100%;
-    }
-    .nav{
-        display:flex;
-        align-items:center;
-        justify-content:space-between;
-        gap:20px
-    }
-    .brand{
-        display:flex;
-        align-items:center;
-        gap:1px
-    }
-    .brand img{
-        height:82px;
-        width:87px;
-        border-radius:10px;
-        object-fit:cover;
-        box-shadow:0 6px 18px rgba(0,0,0,0.6)
-    }
-    .brand h1{
-        font-size:1.2rem;
-        letter-spacing:0.6px;
-        color:#fff7f1
-    }
-    nav a{
-        margin-left:18px;
-        padding:8px 12px;
-        border-radius:12px;
-        text-decoration:none;
-        color:#fff7f1;
-        opacity:0.9
-    }
-    nav a.active,nav a:hover{
-        background:#e76d16;
-        color:#fff
-    }
-
-    .hero{
-        display:flex;
-        align-items:center;
-        gap:40px;
-        padding:90px 0;
-    }
-    .hero-left{
-        flex:1;
-        max-width:640px;
-    }
-    .kicker{
-        display:inline-block;
-        background:rgba(255,255,255,0.06);
-        padding:6px 10px;
-        border-radius:900px;
-        color:#e76d16;
-        font-weight:600;
-        margin-bottom:18px
-    }
-    .hero-left h2{
-        font-size:3rem;
-        line-height:1.02;
-        margin-bottom:16px;
-        color:#fff
-    }
-    .hero-left p{
-        color:#7a6a5a;
-        font-size:1.05rem;
-        margin-bottom:22px
-    }
-    .cta{
-        background:#e76d16;
-        color:#fff;
-        padding:12px 22px;
-        border-radius:999px;
-        text-decoration:none;
-        font-weight:700;
-        display:inline-block
-    }
-    .hero-right{
-        flex:1;
-        position:relative;
-        display:flex;
-        justify-content:center;
-    }
-    .burger-card{
-        width:520px;
-        max-width:90%;
-        border-radius:30px;
-        padding:28px;
-        background:linear-gradient(180deg,#2b1d15, #1a120d);
-        box-shadow:0 30px 80px rgba(0,0,0,0.7);
-        position:relative;overflow:visible;
-        animation: float 3s ease-in-out infinite;
-    }
-    .burger-card img{
-        width:100%;
-        display:block;
-        border-radius:20px;
-        animation: float 3s ease-in-out infinite;
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-      
-    .smoke-canvas{
-        position:absolute;
-        inset:0;width:100%;
-        height:100%;
-        pointer-events:none
-    }
-
-    /* ABOUT */
-    .about{display:flex;gap:40px;margin:80px 0;align-items:center;animation: float 3s ease-in-out infinite;}
-    .about img{
-        width:480px;
-        max-width:48%;
-        border-radius:20px;
-        box-shadow:0 10px 40px rgba(0,0,0,0.6)
-    }
-    .about .about-text{flex:1;color:#fff7f1}
-    .about h3{font-size:1.8rem;margin-bottom:12px}
-    .about p{color:#7a6a5a;line-height:1.7}
-
-    /* MENU */
-    .menu{padding:80px 0}
-    .menu .filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
-    .filters button{background:transparent;border:1px solid rgba(255,255,255,0.08);padding:8px 14px;border-radius:12px;color:#fff7f1;cursor:pointer}
-    .filters button.active{background:#e76d16;border-color:#e76d16}
-    .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-    .item{background:linear-gradient(180deg,#2b1d15, #261511);padding:18px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.6);transition:transform .28s ease, box-shadow .28s ease}
-    .item:hover{transform:translateY(-8px);box-shadow:0 18px 60px rgba(0,0,0,0.7)}
-    .item img{width:100%;border-radius:12px;margin-bottom:12px}
-    .item h4{margin-bottom:8px}
-    .price{color:#e76d16;font-weight:800}
-
-    /* SPECIALS */
-    .specials{margin:80px 0;padding:60px;border-radius:20px;background:linear-gradient(180deg,#1a0f0c,#120a08);box-shadow:0 20px 60px rgba(0,0,0,0.6);animation: float 3s ease-in-out infinite}
-    .specials .highlight{display:flex;gap:24px;align-items:center}
-    .specials .highlight img{width:380px;max-width:44%;border-radius:16px}
-    .specials .highlight .info h3{font-size:1.8rem;margin-bottom:8px}
-    .specials p{color:#7a6a5a}
-
-    /* GALLERY */
-    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-    .gallery-grid img{width:100%;height:200px;object-fit:cover;border-radius:12px}
-
-    /* TESTIMONIALS */
-    .testimonials{margin:80px 0;padding:60px;border-radius:18px;background:rgba(255,255,255,0.02)}
-    .testimonial{padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));margin-bottom:12px}
-
-    /* CONTACT */
-    .contact{margin:80px 0;padding:60px;border-radius:16px;background:linear-gradient(180deg,#120a08,#0b0705)}
-
-    footer{padding:30px 0;text-align:center;color:#fff7f1}
-
-    @media (max-width:900px){
-      .hero{flex-direction:column;gap:20px;padding:60px 0}
-      .about{flex-direction:column}
-      .specials .highlight{flex-direction:column}
-    }
-  </style>
+  <title>VicAnn Grill & Burgers</title>
+  <meta name="description" content="Flame-grilled burgers, crispy sides and cold shakes at VicAnn Grill & Burgers in Adoato. Open daily, 11am to 11pm.">
+  <meta name="theme-color" content="#ffb81c">
+  <meta property="og:title" content="VicAnn Grill & Burgers">
+  <meta property="og:description" content="Flame-grilled burgers, crispy sides and cold shakes. Open daily, 11am to 11pm.">
+  <meta property="og:image" content="burger_month.jpeg">
+  <link rel="icon" href="burger/logo.webp" type="image/webp">
+  <link rel="stylesheet" href="vicAnn_Grill.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="vicAnn_Grill.js" defer></script>
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <div class="brand">
-       <h1>DIDI</h1>
-        <img src="burgerlogo.png" alt="Grill & Glory">
-       <h1>GOOD</h1>
-      </div>
-      <nav>
+  <a class="skip" href="#menu">Skip to the menu</a>
+
+  <header class="site-header">
+    <div class="nav">
+      <a class="brand" href="#hero" aria-label="VicAnn Grill & Burgers, home">
+        <span>VicAnn</span>
+        <img src="burger/logo.webp" alt="" width="171" height="200">
+        <span>Grill</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Browse</button>
+      <nav id="site-nav" aria-label="Main">
         <a href="#hero">Home</a>
-        <a href="#about">About</a>
         <a href="#menu">Menu</a>
         <a href="#specials">Specials</a>
+        <a href="#about">Our story</a>
         <a href="#gallery">Gallery</a>
-        <a href="#contact">Contact</a>
+        <a href="#contact">Visit</a>
       </nav>
     </div>
+    <!-- Melted cheese that slides along the header to the section you are in -->
+    <svg class="drip" viewBox="0 0 80 40" aria-hidden="true"><path d="M0 0h80c-9 0-12 4-13 11-1 6-9 6-10 0-1-5-6-5-7 1v18c0 9-13 9-13 0V13c-1-6-7-6-8 0v5c0 7-10 7-10 0C18 6 12 0 0 0Z"/></svg>
   </header>
 
-  <main class="wrap">
+  <main>
     <!-- HERO -->
     <section id="hero" class="hero">
-      <div class="hero-left">
-        <div class="kicker">Fresh off the Grill</div>
-        <h2>DIDI  GOOD — Handcrafted Burgers, Legendary Sides</h2>
-        <p>We source local meats, toast our buns, and stack flavors like a masterpiece. From spicy stacks to plant-based pride, every bite tells a story.</p>
-        <a class="cta" href="#menu">View Menu</a>
-      </div>
-      <div class="hero-right">
-        <div class="burger-card">
-          <canvas class="smoke-canvas" width="520" height="360"></canvas>
-          <img src="Juicy_Burger-removebg-preview.png" alt="Juicy Burger">
+      <div class="stage">
+        <h1 class="name">
+          <span class="sr-only">VicAnn Grill & Burgers</span>
+          <span class="half vic" aria-hidden="true">Vic</span>
+          <span class="half ann" aria-hidden="true">Ann</span>
+        </h1>
+
+        <div class="burger" role="img" aria-label="A flame-grilled burger with lettuce, tomato, onion and dripping house sauce">
+          <img class="layer crown" src="burger/crown.webp" alt="" width="816" height="1224">
+          <img class="layer base" src="burger/base.webp" alt="" width="816" height="1224">
+          <img class="layer patty" src="burger/patty.webp" alt="" width="816" height="1224">
+          <img class="layer salad" src="burger/salad.webp" alt="" width="816" height="1224">
+        </div>
+
+        <ul class="parts">
+          <li class="part p-crown">Toasted sesame bun</li>
+          <li class="part p-salad">Lettuce, tomato, onion</li>
+          <li class="part p-patty">Local meat, grilled over flame</li>
+          <li class="part p-base">Plenty of house sauce</li>
+        </ul>
+
+        <div class="hero-foot">
+          <p class="sub" aria-hidden="true">Grill & Burgers</p>
+          <div class="hero-text">
+            <p>Handcrafted burgers and legendary sides, fresh off the grill every day from 11am.</p>
+            <a class="btn btn-dark" href="#menu">View menu</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section id="about" class="about">
-      <img src="grillmaster.jpeg" alt="Grill Master">
-      <div class="about-text">
-        <h3>History Of DIDI GOOD</h3>
-        <p>Born from late-night cravings and backyard barbecues, Grill & Glory grew from a single food truck to a community favorite. We believe in flame, patience, and seasoning that sings.</p>
+    <!-- COALS -->
+    <section class="coals" aria-label="How we cook">
+      <svg class="melt" viewBox="0 0 1600 190" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 0H1600V46C1594 24 1466 24 1460 46v86c0 29-44 29-44 0v-86C1410 24 1282 24 1276 46v40c0 29-44 29-44 0v-40C1226 24 1158 24 1152 46v86c0 29-44 29-44 0v-86C1102 24 1034 24 1028 46v86c0 17-26 17-26 0v-86C996 24 898 24 892 46v24c0 17-26 17-26 0v-24C860 24 816 24 810 46v86c0 29-44 29-44 0v-86C760 24 632 24 626 46v40c0 29-44 29-44 0v-40C576 24 532 24 526 46v24c0 29-44 29-44 0v-24C476 24 432 24 426 46v40c0 17-26 17-26 0v-40C394 24 326 24 320 46v24c0 29-44 29-44 0v-24C270 24 142 24 136 46v86c0 22-34 22-34 0v-86C94 26 8 26 0 46Z"/></svg>
+      <p class="statement">We source local meats, toast our buns, and stack flavors like a masterpiece.</p>
+      <div class="fire" aria-hidden="true">
+        <canvas class="embers"></canvas>
+        <div class="grate"></div>
       </div>
     </section>
 
     <!-- MENU -->
     <section id="menu" class="menu">
-      <h3>Menu</h3>
-      <div class="filters" role="tablist">
-        <button data-filter="all" class="active">All</button>
-        <button data-filter="classic">Classic</button>
-        <button data-filter="spicy">Spicy</button>
-        <button data-filter="vegan">Vegan</button>
-        <button data-filter="sides">Sides</button>
-      </div>
+      <div class="wrap">
+        <div class="menu-head">
+          <h2>Menu</h2>
+          <div class="filters" role="group" aria-label="Filter the menu">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="classic" aria-pressed="false">Classic</button>
+            <button type="button" data-filter="spicy" aria-pressed="false">Spicy</button>
+            <button type="button" data-filter="vegan" aria-pressed="false">Vegan</button>
+            <button type="button" data-filter="sides" aria-pressed="false">Sides</button>
+          </div>
+        </div>
 
-      <div class="menu-grid">
-       
-        <div class="item classic">
-          <img src="doublecheeseburger.jpeg" alt="Double Cheese Burger">
-          <h4>Double Cheese Deluxe</h4>
-          <p class="desc">Two patties, melted cheddar, house pickles, secret sauce.</p>
-          <div class="price">$9.50</div>
+        <div class="menu-grid">
+          <article class="item classic">
+            <div class="shot"><img src="doublecheeseburger.jpeg" alt="Double cheeseburger with melted cheddar running down two patties" width="626" height="626" loading="lazy"></div>
+            <div class="item-text">
+              <h3>Double Cheese Deluxe</h3>
+              <span class="price">$9.50</span>
+              <p>Two patties, melted cheddar, house pickles, secret sauce.</p>
+            </div>
+          </article>
+          <article class="item spicy">
+            <div class="shot"><img src="spicyburger.jpeg" alt="Steaming crispy burger on a board with red chillies" width="736" height="1288" loading="lazy" style="object-position:50% 62%"></div>
+            <div class="item-text">
+              <h3>Firecracker</h3>
+              <span class="price">$10.00</span>
+              <p>Pepper-jack, chili mayo, jalapeño slaw. For those who like it hot.</p>
+            </div>
+          </article>
+          <article class="item vegan">
+            <div class="shot"><img src="veganburger.jpeg" alt="Green plant-based burger with cucumber, red onion and leaves" width="736" height="1035" loading="lazy"></div>
+            <div class="item-text">
+              <h3>Garden Stack</h3>
+              <span class="price">$9.00</span>
+              <p>Vegan. Grilled plant patty, smoky aioli, avocado, arugula.</p>
+            </div>
+          </article>
+          <article class="item sides">
+            <div class="shot"><img src="fries.jpeg" alt="Fries piled high with melted cheese" width="736" height="1104" loading="lazy" style="object-position:50% 45%"></div>
+            <div class="item-text">
+              <h3>Crispy Fries</h3>
+              <span class="price">$3.50</span>
+              <p>Golden, salted, addictive.</p>
+            </div>
+          </article>
+          <article class="item sides">
+            <div class="shot"><img src="onionrings.jpeg" alt="A tower of golden onion rings" width="736" height="946" loading="lazy" style="object-position:50% 55%"></div>
+            <div class="item-text">
+              <h3>Onion Rings</h3>
+              <span class="price">$4.00</span>
+              <p>Thick-cut, beer-battered perfection.</p>
+            </div>
+          </article>
         </div>
-        
-        <div class="item spicy">
-          <img src="spicyburger.jpeg" alt="Spicy Burger">
-          <h4>Firecracker</h4>
-          <p class="desc">Pepper-jack, chili mayo, jalapeño slaw — for those who like it hot.</p>
-          <div class="price">$10.00</div>
-        </div>
-        
-        <div class="item vegan">
-          <img src="veganburger.jpeg" alt="Vegan Burger">
-          <h4>Garden Stack (V)</h4>
-          <p class="desc">Grilled plant patty, smoky aioli, avocado, arugula.</p>
-          <div class="price">$9.00</div>
-        </div>
-        
-        <div class="item sides">
-          <img src="fries.jpeg" alt="Fries">
-          <h4>Crispy Fries</h4>
-          <p class="desc">Golden, salted, addictive.</p>
-          <div class="price">$3.50</div>
-        </div>
-        
-        <div class="item sides">
-          <img src="onionrings.jpeg" alt="Onion Rings">
-          <h4>Onion Rings</h4>
-          <p class="desc">Thick-cut, beer-battered perfection.</p>
-          <div class="price">$4.00</div>
-        </div>
-        
       </div>
     </section>
 
     <!-- SPECIALS -->
     <section id="specials" class="specials">
-     
-      <div class="highlight">
-        <img src="burger_month.jpeg" alt="Burger of the Month">
-        <div class="info">
-          <h3>Burger of the Month: DIDI GOOD COMBO</h3>
-          <p>Smoked brisket patty, caramelized onions, smoked gouda, mole butter — a slow-cooked symphony.</p>
-          <p><strong>Available all month for $12.00</strong></p>
-        </div>
+      <div class="shot"><img src="burger_month.jpeg" alt="The Didi Good Combo: a burger, a basket of fries and a cold drink" width="736" height="977" loading="lazy"></div>
+      <div class="info">
+        <h2>Didi Good Combo</h2>
+        <p class="lead">Our burger of the month</p>
+        <p>Smoked brisket patty, caramelized onions, smoked gouda, mole butter. A slow-cooked symphony.</p>
+        <p class="big-price">$12.00</p>
+        <p>Available all month.</p>
       </div>
-      
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+      <div class="wrap about-grid">
+        <div class="about-text">
+          <h2>From one food truck to a community favorite</h2>
+          <p>VicAnn was born from late-night cravings and backyard barbecues, and grew from a single food truck into the place the neighborhood comes back to.</p>
+          <p>We believe in flame, patience, and seasoning that sings.</p>
+        </div>
+        <div class="shot"><img src="flamegrill.jpeg" alt="Tongs turning meat on a charcoal grill as flames leap up" width="1000" height="1334" loading="lazy"></div>
+      </div>
     </section>
 
     <!-- GALLERY -->
     <section id="gallery" class="gallery">
-      <h3>Gallery</h3>
-      <div class="gallery-grid">
-        <img src="grillshot.jpeg" alt="Grill Shot">
-        <img src="buns.jpeg" alt="Buns">
-        <img src="plating.jpeg" alt="Plating">
-        <img src="shake.jpeg" alt="Shake">
-        <img src="team" alt="Team">
+      <div class="wrap">
+        <h2>Gallery</h2>
+        <div class="gallery-row">
+          <button type="button" class="open" aria-pressed="true"><img src="team.jpeg" alt="Cooks at work in the kitchen" width="736" height="788" loading="lazy"><span>The team on shift</span></button>
+          <button type="button" aria-pressed="false"><img src="grilledsteak.jpeg" alt="Sliced grilled steak on a wooden board" width="1200" height="675" loading="lazy"><span>Straight off the grill</span></button>
+          <button type="button" aria-pressed="false"><img src="buns.jpeg" alt="Golden sesame buns" width="736" height="736" loading="lazy"><span>Golden sesame buns</span></button>
+          <button type="button" aria-pressed="false"><img src="plating.jpeg" alt="A cheeseburger on a round wooden board" width="736" height="736" loading="lazy"><span>Stacked and served</span></button>
+          <button type="button" aria-pressed="false"><img src="shake.jpeg" alt="An iced chocolate shake" width="736" height="736" loading="lazy"><span>Chocolate shake</span></button>
+        </div>
       </div>
     </section>
 
     <!-- TESTIMONIALS -->
     <section id="testimonials" class="testimonials">
-      <h3>What People Say</h3>
-      <div class="testimonial">"Best burger I've ever had — the smoke is unreal." — Aisha</div>
-      <div class="testimonial">"Fries were addictive. Came back the next day." — Marcus</div>
+      <div class="wrap">
+        <h2 class="sr-only">What people say</h2>
+        <figure>
+          <blockquote>“Best burger I've ever had. The smoke is unreal.”</blockquote>
+          <figcaption>Aisha</figcaption>
+        </figure>
+        <figure>
+          <blockquote>“Fries were addictive. Came back the next day.”</blockquote>
+          <figcaption>Marcus</figcaption>
+        </figure>
+      </div>
     </section>
 
     <!-- CONTACT -->
     <section id="contact" class="contact">
-      <h3>Visit Us</h3>
-      <p>123 Angel Fm, Adoato — Open daily 11am–11pm</p>
-      <p><a href="mailto:hello@didigoodburgersandgrill.com">hello@grillandglory.com</a> · <a href="#">@grillandglory</a></p>
+      <div class="wrap contact-grid">
+        <h2>Come hungry</h2>
+        <div>
+          <p class="where">123 Angel FM, Adoato</p>
+          <p>Open daily, 11am to 11pm. <span class="status" hidden></span></p>
+          <a class="btn btn-cheddar" href="https://www.google.com/maps/search/?api=1&query=Angel+FM+Adoato" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
     </section>
-
   </main>
 
   <footer>
-    <div class="wrap">&copy; 2025 DIDI GOOD · All rights reserved</div>
+    <div class="wrap">
+      <span>&copy; <span class="year">2026</span> VicAnn Grill & Burgers</span>
+      <a href="#hero">Back to top</a>
+    </div>
   </footer>
-
-  <script>
-    // burger.js lite — smoke canvas + simple filters + smooth nav highlight
-    (function(){
-      // Smooth scroll for nav links
-      document.querySelectorAll('nav a').forEach(link => {
-        link.addEventListener('click', e => {
-          e.preventDefault();
-          const id = link.getAttribute('href');
-          document.querySelector(id).scrollIntoView({behavior:'smooth'});
-        });
-      });
-
-      // Menu filters
-      const buttons = document.querySelectorAll('.filters button');
-      const items = document.querySelectorAll('.menu-grid .item');
-      buttons.forEach(btn => btn.addEventListener('click', () => {
-        buttons.forEach(b=>b.classList.remove('active'));
-        btn.classList.add('active');
-        const f = btn.dataset.filter;
-        items.forEach(it => {
-          if(f==='all') it.style.display='block';
-          else it.style.display = it.classList.contains(f) ? 'block' : 'none';
-        });
-      }));
-
-      // Nav highlight on scroll
-      const sections = document.querySelectorAll('main section');
-      const navLinks = document.querySelectorAll('nav a');
-      window.addEventListener('scroll', ()=>{
-        let current = '';
-        sections.forEach(s=>{
-          const top = s.offsetTop - 120;
-          if(pageYOffset >= top) current = s.id;
-        });
-        navLinks.forEach(link=>{
-          link.classList.toggle('active', link.getAttribute('href') === '#'+current);
-        });
-      });
-
-      // Simple smoke effect on canvas
-      const canvas = document.querySelector('.smoke-canvas');
-      if(canvas){
-        const ctx = canvas.getContext('2d');
-        const w = canvas.width = canvas.offsetWidth || 520;
-        const h = canvas.height = canvas.offsetHeight || 360;
-        const particles = [];
-        function spawn(){
-          particles.push({x: w*0.6 + (Math.random()-0.5)*60, y: h-40, size: 6 + Math.random()*20, alpha:0.7, speed: 0.4 + Math.random()*0.8});
-        }
-        function draw(){
-          ctx.clearRect(0,0,w,h);
-          for(let i=particles.length-1;i>=0;i--){
-            const p = particles[i];
-            ctx.beginPath();
-            ctx.fillStyle = 'rgba(255,255,255,'+ (p.alpha*0.2) +')';
-            ctx.ellipse(p.x, p.y, p.size, p.size*0.6, 0, 0, Math.PI*2);
-            ctx.fill();
-            p.y -= p.speed;
-            p.size *= 0.995;
-            p.alpha -= 0.002;
-            if(p.alpha <= 0.01) particles.splice(i,1);
-          }
-          requestAnimationFrame(draw);
-        }
-        setInterval(spawn, 300);
-        draw();
-      }
-    })();
-  </script>
 </body>
 </html>
