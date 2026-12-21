@@ -34,8 +34,6 @@
         <a href="#contact">Visit</a>
       </nav>
     </div>
-    <!-- Melted cheese that slides along the header to the section you are in -->
-    <svg class="drip" viewBox="0 0 80 40" aria-hidden="true"><path d="M0 0h80c-9 0-12 4-13 11-1 6-9 6-10 0-1-5-6-5-7 1v18c0 9-13 9-13 0V13c-1-6-7-6-8 0v5c0 7-10 7-10 0C18 6 12 0 0 0Z"/></svg>
   </header>
 
   <main>
@@ -72,18 +70,8 @@
       </div>
     </section>
 
-    <!-- COALS -->
-    <section class="coals" aria-label="How we cook">
-      <svg class="melt" viewBox="0 0 1600 190" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 0H1600V46C1594 24 1466 24 1460 46v86c0 29-44 29-44 0v-86C1410 24 1282 24 1276 46v40c0 29-44 29-44 0v-40C1226 24 1158 24 1152 46v86c0 29-44 29-44 0v-86C1102 24 1034 24 1028 46v86c0 17-26 17-26 0v-86C996 24 898 24 892 46v24c0 17-26 17-26 0v-24C860 24 816 24 810 46v86c0 29-44 29-44 0v-86C760 24 632 24 626 46v40c0 29-44 29-44 0v-40C576 24 532 24 526 46v24c0 29-44 29-44 0v-24C476 24 432 24 426 46v40c0 17-26 17-26 0v-40C394 24 326 24 320 46v24c0 29-44 29-44 0v-24C270 24 142 24 136 46v86c0 22-34 22-34 0v-86C94 26 8 26 0 46Z"/></svg>
-      <p class="statement">We source local meats, toast our buns, and stack flavors like a masterpiece.</p>
-      <div class="fire" aria-hidden="true">
-        <canvas class="embers"></canvas>
-        <div class="grate"></div>
-      </div>
-    </section>
-
     <!-- MENU -->
-    <section id="menu" class="menu">
+    <section id="menu" class="section">
       <div class="wrap">
         <div class="menu-head">
           <h2>Menu</h2>
@@ -98,7 +86,7 @@
 
         <div class="menu-grid">
           <article class="item classic">
-            <div class="shot"><img src="doublecheeseburger.jpeg" alt="Double cheeseburger with melted cheddar running down two patties" width="626" height="626" loading="lazy"></div>
+            <div class="photo"><img src="doublecheeseburger.jpeg" alt="Double cheeseburger with melted cheddar running down two patties" width="626" height="626" loading="lazy"></div>
             <div class="item-text">
               <h3>Double Cheese Deluxe</h3>
               <span class="price">GH₵130</span>
@@ -106,7 +94,7 @@
             </div>
           </article>
           <article class="item spicy">
-            <div class="shot"><img src="spicyburger.jpeg" alt="Steaming crispy burger on a board with red chillies" width="736" height="1288" loading="lazy" style="object-position:50% 62%"></div>
+            <div class="photo"><img src="spicyburger.jpeg" alt="Steaming crispy burger on a board with red chillies" width="736" height="1288" loading="lazy" style="object-position:50% 62%"></div>
             <div class="item-text">
               <h3>Firecracker</h3>
               <span class="price">GH₵110</span>
@@ -114,7 +102,7 @@
             </div>
           </article>
           <article class="item vegan">
-            <div class="shot"><img src="veganburger.jpeg" alt="Green plant-based burger with cucumber, red onion and leaves" width="736" height="1035" loading="lazy"></div>
+            <div class="photo"><img src="veganburger.jpeg" alt="Green plant-based burger with cucumber, red onion and leaves" width="736" height="1035" loading="lazy"></div>
             <div class="item-text">
               <h3>Garden Stack</h3>
               <span class="price">GH₵100</span>
@@ -122,7 +110,7 @@
             </div>
           </article>
           <article class="item sides">
-            <div class="shot"><img src="fries.jpeg" alt="Fries piled high with melted cheese" width="736" height="1104" loading="lazy" style="object-position:50% 45%"></div>
+            <div class="photo"><img src="fries.jpeg" alt="Fries piled high with melted cheese" width="736" height="1104" loading="lazy" style="object-position:50% 45%"></div>
             <div class="item-text">
               <h3>Crispy Fries</h3>
               <span class="price">GH₵40</span>
@@ -130,7 +118,7 @@
             </div>
           </article>
           <article class="item sides">
-            <div class="shot"><img src="onionrings.jpeg" alt="A tower of golden onion rings" width="736" height="946" loading="lazy" style="object-position:50% 55%"></div>
+            <div class="photo"><img src="onionrings.jpeg" alt="A tower of golden onion rings" width="736" height="946" loading="lazy" style="object-position:50% 55%"></div>
             <div class="item-text">
               <h3>Onion Rings</h3>
               <span class="price">GH₵45</span>
@@ -142,58 +130,69 @@
     </section>
 
     <!-- SPECIALS -->
-    <section id="specials" class="specials">
-      <div class="shot"><img src="burger_month.jpeg" alt="The Didi Good Combo: a burger, a basket of fries and a cold drink" width="736" height="977" loading="lazy"></div>
-      <div class="info">
-        <h2>Didi Good Combo</h2>
-        <p class="lead">Our burger of the month</p>
-        <p>Smoked brisket patty, caramelized onions, smoked gouda, mole butter. A slow-cooked symphony.</p>
-        <p class="big-price">GH₵170</p>
-        <p>Available all month.</p>
+    <section id="specials" class="section">
+      <div class="wrap">
+        <div class="special">
+          <div class="photo"><img src="burger_month.jpeg" alt="The Didi Good Combo: a burger, a basket of fries and a cold drink" width="736" height="977" loading="lazy"></div>
+          <div class="info">
+            <p class="tag">Burger of the month</p>
+            <h2>Didi Good Combo</h2>
+            <p>Smoked brisket patty, caramelized onions, smoked gouda and mole butter, with fries and a cold drink.</p>
+            <p class="price">GH₵170</p>
+            <a class="btn btn-cheddar" href="tel:+233593827862">Call to order</a>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ABOUT -->
-    <section id="about" class="about">
-      <div class="wrap about-grid">
-        <div class="about-text">
+    <section id="about" class="section">
+      <div class="wrap about">
+        <div class="photo"><img src="flamegrill.jpeg" alt="Tongs turning meat on a charcoal grill as flames leap up" width="1000" height="1334" loading="lazy"></div>
+        <div>
           <h2>From one food truck to a community favorite</h2>
           <p>VicAnn was born from late-night cravings and backyard barbecues, and grew from a single food truck into the place the neighborhood comes back to.</p>
-          <p>We believe in flame, patience, and seasoning that sings.</p>
+          <p>We source local meats, toast our buns, and believe in flame, patience, and seasoning that sings.</p>
         </div>
-        <div class="shot"><img src="flamegrill.jpeg" alt="Tongs turning meat on a charcoal grill as flames leap up" width="1000" height="1334" loading="lazy"></div>
       </div>
     </section>
 
     <!-- GALLERY -->
-    <section id="gallery" class="gallery">
+    <section id="gallery" class="section">
       <div class="wrap">
         <h2>Gallery</h2>
-        <div class="gallery-row">
-          <button type="button" class="open" aria-pressed="true"><img src="team.jpeg" alt="Cooks at work in the kitchen" width="736" height="788" loading="lazy"><span>The team on shift</span></button>
-          <button type="button" aria-pressed="false"><img src="grilledsteak.jpeg" alt="Sliced grilled steak on a wooden board" width="1200" height="675" loading="lazy"><span>Straight off the grill</span></button>
-          <button type="button" aria-pressed="false"><img src="buns.jpeg" alt="Golden sesame buns" width="736" height="736" loading="lazy"><span>Golden sesame buns</span></button>
-          <button type="button" aria-pressed="false"><img src="plating.jpeg" alt="A cheeseburger on a round wooden board" width="736" height="736" loading="lazy"><span>Stacked and served</span></button>
-          <button type="button" aria-pressed="false"><img src="shake.jpeg" alt="An iced chocolate shake" width="736" height="736" loading="lazy"><span>Chocolate shake</span></button>
+        <div class="gallery-grid">
+          <div class="photo"><img src="team.jpeg" alt="Cooks at work in the kitchen" width="736" height="788" loading="lazy"></div>
+          <div class="photo"><img src="grilledsteak.jpeg" alt="Sliced grilled steak on a wooden board" width="1200" height="675" loading="lazy"></div>
+          <div class="photo"><img src="buns.jpeg" alt="Golden sesame buns" width="736" height="736" loading="lazy"></div>
+          <div class="photo"><img src="plating.jpeg" alt="A cheeseburger on a round wooden board" width="736" height="736" loading="lazy"></div>
+          <div class="photo"><img src="shake.jpeg" alt="An iced chocolate shake" width="736" height="736" loading="lazy"></div>
         </div>
       </div>
     </section>
 
     <!-- CONTACT -->
     <section id="contact" class="contact">
-      <div class="wrap contact-grid">
-        <h2>Come hungry</h2>
-        <div>
-          <p class="where">123 Angel FM, Adoato</p>
-          <p>Open daily, 11am to 11pm. <span class="status" hidden></span></p>
-          <ul class="reach">
-            <li><a href="tel:+233593827862">059 382 7862</a></li>
-            <li><a href="mailto:VicAnnGrill@gmail.com">VicAnnGrill@gmail.com</a></li>
+      <div class="wrap">
+        <h2>Visit us</h2>
+        <div class="contact-grid">
+          <div>
+            <h3>Find us</h3>
+            <p>123 Angel FM, Adoato</p>
+            <p><a href="https://www.google.com/maps/search/?api=1&query=Angel+FM+Adoato" target="_blank" rel="noopener">Get directions</a></p>
+          </div>
+          <div>
+            <h3>Hours</h3>
+            <p>Open daily, 11am to 11pm</p>
+            <p class="status" hidden></p>
+          </div>
+          <div>
+            <h3>Order or ask</h3>
+            <p><a href="tel:+233593827862">059 382 7862</a></p>
+            <p><a href="mailto:VicAnnGrill@gmail.com">VicAnnGrill@gmail.com</a></p>
             <!-- Placeholder handle: replace with the real one and link it -->
-            <li>@vicanngrill</li>
-          </ul>
-          <a class="btn btn-cheddar" href="https://www.google.com/maps/search/?api=1&query=Angel+FM+Adoato" target="_blank" rel="noopener">Get directions</a>
-          <a class="btn btn-line" href="tel:+233593827862">Call to order</a>
+            <p>@vicanngrill</p>
+          </div>
         </div>
       </div>
     </section>
