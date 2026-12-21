@@ -5,6 +5,47 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
+  /* Loading, in the installed app only: the grill bars light up one by one as the hero gets ready,
+     then widen until they become the yellow of the homepage */
+  const root = document.documentElement;
+  const loader = $('.loader');
+  const installed = root.classList.contains('app');
+  if (!installed) loader.remove();
+  else {
+    const bars = $$('.bar', loader).reverse(); // the fire is below, so the lowest bar lights first
+    const theme = $('meta[name="theme-color"]');
+    const cheddar = theme.content;
+    const waits = [
+      ...$$('.layer').map(img => img.decode()),
+      document.fonts.load('1em Shrikhand'),
+      document.fonts.load('1em "Hanken Grotesk"')
+    ];
+    const shortest = calm ? 300 : 1500, longest = 7000;
+    let ready = 0;
+    waits.forEach(w => w.catch(() => {}).then(() => { ready++; }));
+    theme.content = '#1e1410';
+
+    const openUp = () => {
+      theme.content = cheddar;
+      loader.classList.add('open');
+      setTimeout(() => {
+        root.classList.remove('loading');
+        if (calm) return loader.remove();
+        loader.animate({ opacity: [1, 0] }, { duration: 200, fill: 'forwards' }).finished.then(() => loader.remove());
+      }, calm ? 0 : 520);
+    };
+    const lit = performance.now();
+    const heatUp = now => {
+      const time = now - lit;
+      const heat = time > longest ? 1 : clamp(Math.min(time / shortest, ready / waits.length));
+      loader.style.setProperty('--heat', heat.toFixed(3));
+      bars.forEach((b, i) => b.classList.toggle('hot', heat >= (i + 1) / bars.length));
+      if (heat < 1) requestAnimationFrame(heatUp);
+      else setTimeout(openUp, calm ? 0 : 180);
+    };
+    requestAnimationFrame(heatUp);
+  }
+
   /* Hero: scrolling takes the burger apart, layer by layer */
   const hero = $('.hero');
   const parts = $$('.part');
@@ -63,6 +104,29 @@
   addEventListener('keydown', e => {
     if (e.key === 'Escape' && nav.classList.contains('open')) { setNav(false); toggle.focus(); }
   });
+
+  /* Installing the app */
+  const installButtons = $$('.install');
+  const offerInstall = on => installButtons.forEach(b => { b.hidden = !on; });
+  const apple = 'standalone' in navigator && navigator.maxTouchPoints > 1;
+  let prompt = null;
+  addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    prompt = e;
+    offerInstall(true);
+  });
+  addEventListener('appinstalled', () => { prompt = null; offerInstall(false); });
+  if (apple && !installed) offerInstall(true);
+  installButtons.forEach(b => b.addEventListener('click', () => {
+    setNav(false);
+    if (!prompt) return $('.install-help').showModal();
+    prompt.prompt();
+    prompt = null; // a prompt can only be used once
+    offerInstall(false);
+  }));
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  }
 
   /* Photos fade in as they load */
   $$('.photo').forEach(p => {

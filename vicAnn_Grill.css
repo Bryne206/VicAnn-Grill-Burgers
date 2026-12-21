@@ -40,12 +40,51 @@ h3{font-size:1.25rem;font-weight:700;line-height:1.3;letter-spacing:-.01em}
 .btn-cheddar{background:var(--cheddar);color:var(--char)}
 .btn-cheddar:hover{background:var(--bun)}
 
+/* LOADING, installed app only: --heat goes from 0 to 1 as the page gets ready */
+.loader{display:none;position:fixed;inset:0;z-index:100;overflow:hidden;background:var(--char);--heat:0}
+.loading .loader,.loader.open{display:block}
+html.loading{overflow:hidden;background:var(--char)}
+.loader::before{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(to top,#e8501899,transparent);opacity:var(--heat)}
+.grate i{position:absolute;inset-inline:0;top:var(--y);height:calc(var(--h) + 1px);background:#46332a;transform:scaleY(var(--thin));transform-origin:top;transition:background-color .35s,transform .5s cubic-bezier(.7,0,.2,1)}
+.grate .lid{--y:0%;--h:56%;--thin:0;background:var(--cheddar);transform-origin:bottom}
+.bar:nth-child(2){--y:56%;--h:6%;--thin:.1}
+.bar:nth-child(3){--y:62%;--h:7.5%;--thin:.11}
+.bar:nth-child(4){--y:69.5%;--h:9%;--thin:.12}
+.bar:nth-child(5){--y:78.5%;--h:10.5%;--thin:.13}
+.bar:nth-child(6){--y:89%;--h:11%;--thin:.15}
+.grate .hot{background:#ff7a1f}
+.open .grate i{background:var(--cheddar);transform:none}
+.loader-name{position:absolute;inset-inline:0;top:20%;text-align:center;font:400 min(21vw,15svh)/1 var(--display);color:var(--cheddar)}
+.cook{--w:min(96vw,60svh);position:absolute;left:50%;top:56%}
+.cook img{position:absolute;max-width:none;width:var(--w);left:calc(var(--w)*-.544);top:calc(var(--w)*-.838);transform-origin:54.4% 51.3%;rotate:8deg}
+.open .cook{transform:translateY(-110svh) rotate(-200deg);transition:transform .5s cubic-bezier(.4,0,.8,.5)}
+@media (prefers-reduced-motion:no-preference){
+  .loading .cook img{animation:flip .7s .65s both}
+}
+@keyframes flip{
+  0%{translate:0 0;rotate:8deg;animation-timing-function:cubic-bezier(.2,.6,.4,1)}
+  50%{translate:0 -13svh;rotate:98deg;animation-timing-function:cubic-bezier(.6,0,.8,.4)}
+  100%{translate:0 0;rotate:188deg}
+}
+
+/* INSTALL */
+.install{border:0;border-radius:999px;background:var(--char);color:var(--bun);font-weight:700;white-space:nowrap}
+.install[hidden]{display:none}
+nav .install{padding:10px 18px}
+nav .install:hover{background:#3a2820}
+footer .install{padding:0;background:none;color:inherit;font-weight:400;text-decoration:underline;text-underline-offset:4px}
+.install-help{width:min(26rem,calc(100% - 40px));margin:auto;padding:28px;border:0;border-radius:16px;background:var(--bun);color:var(--char)}
+.install-help::backdrop{background:#1e1410b3}
+.install-help h2{font-size:1.5rem}
+.install-help ol{margin:16px 0 24px;padding-left:1.2em}
+.install-help li{margin-top:8px}
+
 /* HEADER */
 .site-header{position:fixed;inset:0 0 auto;z-index:50;height:var(--header);background:var(--cheddar);color:var(--char)}
 .nav{height:100%;padding-inline:var(--gutter);display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:4px;font:400 1.5rem/1 var(--display);text-decoration:none}
 .brand img{height:54px;width:auto}
-nav{display:flex;gap:clamp(18px,2.4vw,36px)}
+nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,36px)}
 nav a{padding:10px 0;font-weight:600;text-decoration:none}
 nav a:hover,nav a.active{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 .nav-toggle{display:none;padding:10px 18px;border:0;border-radius:999px;background:var(--char);color:var(--bun);font-weight:700}
@@ -93,13 +132,13 @@ html:not(.js) .parts{display:none}
 
 /* Opening moment: VicAnn is one word until the burger lands in the middle */
 @media (prefers-reduced-motion:no-preference){
-  .js .layer{animation:land .62s cubic-bezier(.5,0,.75,.6) both,settle .4s ease-out both}
-  .js .base{animation-delay:.25s,.87s}
-  .js .patty{animation-delay:.4s,1.02s}
-  .js .salad{animation-delay:.52s,1.14s}
-  .js .crown{animation-delay:.66s,1.28s}
-  .js .vic{animation:shove-l .7s .62s cubic-bezier(.2,1.5,.4,1) both}
-  .js .ann{animation:shove-r .7s .62s cubic-bezier(.2,1.5,.4,1) both}
+  .js:not(.loading) .layer{animation:land .62s cubic-bezier(.5,0,.75,.6) both,settle .4s ease-out both}
+  .js:not(.loading) .base{animation-delay:.25s,.87s}
+  .js:not(.loading) .patty{animation-delay:.4s,1.02s}
+  .js:not(.loading) .salad{animation-delay:.52s,1.14s}
+  .js:not(.loading) .crown{animation-delay:.66s,1.28s}
+  .js:not(.loading) .vic{animation:shove-l .7s .62s cubic-bezier(.2,1.5,.4,1) both}
+  .js:not(.loading) .ann{animation:shove-r .7s .62s cubic-bezier(.2,1.5,.4,1) both}
 }
 @keyframes land{from{translate:0 -120svh}to{translate:0 0}}
 @keyframes settle{0%{scale:1 1}35%{scale:1.03 .965}100%{scale:1 1}}
@@ -162,9 +201,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @media (max-width:860px){
   :root{--header:64px}
   .nav-toggle{display:block}
-  nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:8px var(--gutter) 28px;background:var(--cheddar);visibility:hidden;clip-path:inset(0 0 100%);transition:clip-path .4s var(--out),visibility 0s .4s}
+  nav{align-items:flex-start;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:8px var(--gutter) 28px;background:var(--cheddar);visibility:hidden;clip-path:inset(0 0 100%);transition:clip-path .4s var(--out),visibility 0s .4s}
   nav.open{visibility:visible;clip-path:inset(0);transition:clip-path .4s var(--out)}
   nav a{padding:8px 0;font:400 2rem/1.2 var(--display)}
+  nav .install{margin-top:16px;padding:14px 26px}
   .js .hero{height:240vh}
   .stage{--bw:min(100vw,44svh)}
   .burger{--bh:min(150vw,66svh);top:47%}
