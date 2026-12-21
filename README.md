@@ -14,6 +14,7 @@ The goal is to create a responsive, visually appealing site to showcase the menu
 - `index.html`, `vicAnn_Grill.css`, `vicAnn_Grill.js`: the site
 - `burger/`: the hero burger split into four layers, plus the header logo
 - `fonts/`: Shrikhand and Hanken Grotesk (both SIL Open Font License)
+  `cedi.woff2` adds a matching ₵ sign, which Shrikhand lacks
 
 `flamegrill.jpeg` and `grilledsteak.jpeg` are from Unsplash.
 
