@@ -10,11 +10,32 @@
   <meta property="og:description" content="Flame-grilled burgers, crispy sides and cold shakes. Open daily, 11am to 11pm.">
   <meta property="og:image" content="burger_month.jpeg">
   <link rel="icon" href="burger/logo.webp" type="image/webp">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="VicAnn Grill">
+  <script>
+    document.documentElement.classList.add('js');
+    // The loading screen is only for the installed app, not for browser tabs
+    if (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) {
+      document.documentElement.classList.add('app', 'loading');
+      // Never leave anyone stuck on it
+      setTimeout(() => document.documentElement.classList.remove('loading'), 9000);
+    }
+  </script>
   <link rel="stylesheet" href="vicAnn_Grill.css">
-  <script>document.documentElement.classList.add('js')</script>
   <script src="vicAnn_Grill.js" defer></script>
 </head>
 <body>
+  <!-- LOADING (installed app only): the grill heats up, then its bars open onto the homepage -->
+  <div class="loader" role="status">
+    <span class="sr-only">Loading VicAnn Grill & Burgers</span>
+    <div class="grate" aria-hidden="true">
+      <i class="lid"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i>
+    </div>
+    <p class="loader-name" aria-hidden="true">VicAnn</p>
+    <div class="cook" aria-hidden="true"><img src="burger/patty.webp" alt="" width="816" height="1224"></div>
+  </div>
+
   <a class="skip" href="#menu">Skip to the menu</a>
 
   <header class="site-header">
@@ -32,6 +53,7 @@
         <a href="#about">Our story</a>
         <a href="#gallery">Gallery</a>
         <a href="#contact">Visit</a>
+        <button class="install" type="button" hidden>Install app</button>
       </nav>
     </div>
   </header>
@@ -201,8 +223,19 @@
   <footer>
     <div class="wrap">
       <span>&copy; <span class="year">2026</span> VicAnn Grill & Burgers</span>
+      <button class="install" type="button" hidden>Install app</button>
       <a href="#hero">Back to top</a>
     </div>
   </footer>
+
+  <!-- iPhone and iPad have no install prompt, so show the two taps instead -->
+  <dialog class="install-help" aria-labelledby="install-title">
+    <h2 id="install-title">Add VicAnn to your home screen</h2>
+    <ol>
+      <li>Tap the Share button in your browser.</li>
+      <li>Choose “Add to Home Screen”, then “Add”.</li>
+    </ol>
+    <form method="dialog"><button class="btn btn-dark">Got it</button></form>
+  </dialog>
 </body>
 </html>
