@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visit | VicAnn Grill & Burgers</title>
+  <meta name="description" content="Find VicAnn Grill & Burgers at 123 Angel FM, Adoato. Open daily, 11am to 11pm. Book a table or call to order.">
+  <meta name="theme-color" content="#ffb81c">
+  <meta property="og:title" content="Visit | VicAnn Grill & Burgers">
+  <meta property="og:description" content="Find VicAnn Grill & Burgers at 123 Angel FM, Adoato. Open daily, 11am to 11pm. Book a table or call to order.">
+  <meta property="og:image" content="https://vicann-grill-burgers.vercel.app/photos/combo.webp">
+  <link rel="icon" href="burger/logo.webp" type="image/webp">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="VicAnn Grill">
+  <script>
+    const root = document.documentElement;
+    root.classList.add('js');
+    // Light or dark is set before anything is drawn, so the page never flashes
+    let theme;
+    try { theme = localStorage.getItem('theme'); } catch {}
+    root.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="vicAnn_Grill.css">
+  <script src="vicAnn_Grill.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="site-header">
+    <div class="nav">
+      <a class="brand" href="index.html" aria-label="VicAnn Grill & Burgers, home">
+        <span>VicAnn</span>
+        <img src="burger/logo.webp" alt="" width="171" height="200">
+        <span>Grill</span>
+      </a>
+      <nav id="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="combos.html">Combos</a>
+        <a href="story.html">Our story</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="visit.html" aria-current="page">Visit</a>
+        <button class="install" type="button" hidden>Install app</button>
+      </nav>
+      <button class="theme" type="button" aria-label="Dark theme" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g>
+        </svg>
+      </button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Browse</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Visit us</h1>
+        <p>Walk in, call ahead, or book a table for a crowd.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap facts">
+        <div class="reveal">
+          <h2>Find us</h2>
+          <p>123 Angel FM, Adoato</p>
+          <p><a href="https://www.google.com/maps/search/?api=1&query=Angel+FM+Adoato" target="_blank" rel="noopener">Get directions</a></p>
+        </div>
+        <div class="reveal">
+          <h2>Hours</h2>
+          <p>Open daily, 11am to 11pm</p>
+          <p class="status" hidden></p>
+        </div>
+        <div class="reveal">
+          <h2>Order or ask</h2>
+          <p><a href="tel:+233593827862">059 382 7862</a></p>
+          <p><a href="mailto:VicAnnGrill@gmail.com">VicAnnGrill@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="book" class="section">
+      <div class="wrap split">
+        <div class="photo reveal"><img src="photos/table.webp" alt="Friends sharing burgers and fries around a table" width="1200" height="900" loading="lazy"></div>
+        <div>
+          <h2>Book a table</h2>
+          <form class="book" style="margin-top:20px">
+            <label>Your name<input name="name" autocomplete="name" required></label>
+            <label>Phone number<input name="phone" type="tel" autocomplete="tel" required></label>
+            <label>Date<input name="date" type="date" required></label>
+            <label>Time<input name="time" type="time" min="11:00" max="22:30" required></label>
+            <label>How many people<input name="people" type="number" min="1" max="60" value="4" required></label>
+            <label>What for<select name="reason"><option>A meal</option><option>A birthday</option><option>A work lunch</option><option>Something else</option></select></label>
+            <label class="wide">Anything we should know<textarea name="notes" rows="3"></textarea></label>
+            <p>This opens your email app with the details filled in. Your table is booked once we reply. In a hurry? Call <a href="tel:+233593827862">059 382 7862</a>.</p>
+            <div class="wide"><button class="btn btn-solid" style="margin:0;border:0">Write the email</button></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Good to know</h2>
+        <div class="faq">
+          <details><summary>How do I order?</summary><p>Come to the counter, or call 059 382 7862 and we'll have it ready when you arrive.</p></details>
+          <details><summary>Is there something for vegans?</summary><p>Yes. The Garden Stack has a grilled plant patty, and the <a href="menu.html#vegan">vegan filter</a> on the menu shows the rest.</p></details>
+          <details><summary>What if I have an allergy?</summary><p>Tell us before you order. We'll go through what's in each dish and help you choose.</p></details>
+          <details><summary>Can I keep the menu on my phone?</summary><p>Yes. Choose “Install app” if your browser shows it, or “Add to Home Screen” on an iPhone. The menu then opens even without a connection.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <p class="foot-name">VicAnn Grill & Burgers</p>
+          <p>Handcrafted burgers and legendary sides, fresh off the grill.</p>
+        </div>
+        <div>
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="combos.html">Combos</a></li>
+            <li><a href="story.html">Our story</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="visit.html">Visit</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Find us</h2>
+          <p>123 Angel FM, Adoato</p>
+          <p>Open daily, 11am to 11pm</p>
+          <p class="status" hidden></p>
+          <p><a href="https://www.google.com/maps/search/?api=1&query=Angel+FM+Adoato" target="_blank" rel="noopener">Get directions</a></p>
+        </div>
+        <div>
+          <h2>Order or ask</h2>
+          <p><a href="tel:+233593827862">059 382 7862</a></p>
+          <p><a href="mailto:VicAnnGrill@gmail.com">VicAnnGrill@gmail.com</a></p>
+          <!-- Placeholder handle: replace with the real one and link it -->
+          <p>@vicanngrill</p>
+        </div>
+      </div>
+      <div class="foot-end">
+        <span>&copy; <span class="year">2026</span> VicAnn Grill & Burgers</span>
+        <button class="install" type="button" hidden>Install app</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- iPhone and iPad have no install prompt, so show the two taps instead -->
+  <dialog class="install-help" aria-labelledby="install-title">
+    <h2 id="install-title">Add VicAnn to your home screen</h2>
+    <ol>
+      <li>Tap the Share button in your browser.</li>
+      <li>Choose “Add to Home Screen”, then “Add”.</li>
+    </ol>
+    <form method="dialog"><button class="btn btn-dark">Got it</button></form>
+  </dialog>
+</body>
+</html>

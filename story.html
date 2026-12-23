@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our story | VicAnn Grill & Burgers</title>
+  <meta name="description" content="How VicAnn grew from a single food truck, and how every burger is cooked over flame.">
+  <meta name="theme-color" content="#ffb81c">
+  <meta property="og:title" content="Our story | VicAnn Grill & Burgers">
+  <meta property="og:description" content="How VicAnn grew from a single food truck, and how every burger is cooked over flame.">
+  <meta property="og:image" content="https://vicann-grill-burgers.vercel.app/photos/combo.webp">
+  <link rel="icon" href="burger/logo.webp" type="image/webp">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="VicAnn Grill">
+  <script>
+    const root = document.documentElement;
+    root.classList.add('js');
+    // Light or dark is set before anything is drawn, so the page never flashes
+    let theme;
+    try { theme = localStorage.getItem('theme'); } catch {}
+    root.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="vicAnn_Grill.css">
+  <script src="vicAnn_Grill.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="site-header">
+    <div class="nav">
+      <a class="brand" href="index.html" aria-label="VicAnn Grill & Burgers, home">
+        <span>VicAnn</span>
+        <img src="burger/logo.webp" alt="" width="171" height="200">
+        <span>Grill</span>
+      </a>
+      <nav id="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="combos.html">Combos</a>
+        <a href="story.html" aria-current="page">Our story</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="visit.html">Visit</a>
+        <button class="install" type="button" hidden>Install app</button>
+      </nav>
+      <button class="theme" type="button" aria-label="Dark theme" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g>
+        </svg>
+      </button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Browse</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <h1>From one food truck to a community favorite</h1>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <div class="photo reveal"><img src="photos/grill-smoke.webp" alt="Smoke and flame rising as meat is turned on an open grill" width="1000" height="1250"></div>
+        <div class="reveal">
+          <h2>It started with a craving</h2>
+          <p>VicAnn was born from late-night cravings and backyard barbecues, and grew from a single food truck into the place the neighborhood comes back to.</p>
+          <p>The grill got bigger. The idea stayed the same: flame, patience, and seasoning that sings.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>How we build a burger</h2>
+        <ol class="steps">
+          <li class="reveal"><h3>Source</h3><p>We buy local meat and season it ourselves.</p></li>
+          <li class="reveal"><h3>Grill</h3><p>Each patty goes over open flame when you order it.</p></li>
+          <li class="reveal"><h3>Toast</h3><p>The bun is toasted so it holds the sauce.</p></li>
+          <li class="reveal"><h3>Stack</h3><p>Salad, patty, cheese, and plenty of house sauce.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split flip">
+        <div class="photo reveal"><img src="photos/friends.webp" alt="Friends laughing together over a meal" width="1200" height="900" loading="lazy" style="object-position:50% 40%"></div>
+        <div class="reveal">
+          <h2>Pull up a chair</h2>
+          <p>Burgers taste better with company. Bring the family, the team or the whole street, and we'll keep the grill going.</p>
+          <a class="btn btn-solid" href="visit.html#book">Book a table</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <p class="foot-name">VicAnn Grill & Burgers</p>
+          <p>Handcrafted burgers and legendary sides, fresh off the grill.</p>
+        </div>
+        <div>
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="combos.html">Combos</a></li>
+            <li><a href="story.html">Our story</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="visit.html">Visit</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Find us</h2>
+          <p>123 Angel FM, Adoato</p>
+          <p>Open daily, 11am to 11pm</p>
+          <p class="status" hidden></p>
+          <p><a href="https://www.google.com/maps/search/?api=1&query=Angel+FM+Adoato" target="_blank" rel="noopener">Get directions</a></p>
+        </div>
+        <div>
+          <h2>Order or ask</h2>
+          <p><a href="tel:+233593827862">059 382 7862</a></p>
+          <p><a href="mailto:VicAnnGrill@gmail.com">VicAnnGrill@gmail.com</a></p>
+          <!-- Placeholder handle: replace with the real one and link it -->
+          <p>@vicanngrill</p>
+        </div>
+      </div>
+      <div class="foot-end">
+        <span>&copy; <span class="year">2026</span> VicAnn Grill & Burgers</span>
+        <button class="install" type="button" hidden>Install app</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- iPhone and iPad have no install prompt, so show the two taps instead -->
+  <dialog class="install-help" aria-labelledby="install-title">
+    <h2 id="install-title">Add VicAnn to your home screen</h2>
+    <ol>
+      <li>Tap the Share button in your browser.</li>
+      <li>Choose “Add to Home Screen”, then “Add”.</li>
+    </ol>
+    <form method="dialog"><button class="btn btn-dark">Got it</button></form>
+  </dialog>
+</body>
+</html>

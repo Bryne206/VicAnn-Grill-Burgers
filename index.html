@@ -7,25 +7,30 @@
   <meta name="description" content="Flame-grilled burgers, crispy sides and cold shakes at VicAnn Grill & Burgers in Adoato. Open daily, 11am to 11pm.">
   <meta name="theme-color" content="#ffb81c">
   <meta property="og:title" content="VicAnn Grill & Burgers">
-  <meta property="og:description" content="Flame-grilled burgers, crispy sides and cold shakes. Open daily, 11am to 11pm.">
-  <meta property="og:image" content="burger_month.jpeg">
+  <meta property="og:description" content="Flame-grilled burgers, crispy sides and cold shakes at VicAnn Grill & Burgers in Adoato. Open daily, 11am to 11pm.">
+  <meta property="og:image" content="https://vicann-grill-burgers.vercel.app/photos/combo.webp">
   <link rel="icon" href="burger/logo.webp" type="image/webp">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="VicAnn Grill">
   <script>
-    document.documentElement.classList.add('js');
-    // The loading screen is only for the installed app, not for browser tabs
-    if (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) {
-      document.documentElement.classList.add('app', 'loading');
+    const root = document.documentElement;
+    root.classList.add('js');
+    // Light or dark is set before anything is drawn, so the page never flashes
+    let theme;
+    try { theme = localStorage.getItem('theme'); } catch {}
+    root.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    // The loading screen is only for the installed app, once each time it is opened
+    if ((matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) && !sessionStorage.getItem('opened')) {
+      root.classList.add('loading');
       // Never leave anyone stuck on it
-      setTimeout(() => document.documentElement.classList.remove('loading'), 9000);
+      setTimeout(() => root.classList.remove('loading'), 9000);
     }
   </script>
   <link rel="stylesheet" href="vicAnn_Grill.css">
   <script src="vicAnn_Grill.js" defer></script>
 </head>
-<body>
+<body class="home">
   <!-- LOADING (installed app only): the grill heats up, then its bars open onto the homepage -->
   <div class="loader" role="status">
     <span class="sr-only">Loading VicAnn Grill & Burgers</span>
@@ -40,25 +45,31 @@
 
   <header class="site-header">
     <div class="nav">
-      <a class="brand" href="#hero" aria-label="VicAnn Grill & Burgers, home">
+      <a class="brand" href="index.html" aria-label="VicAnn Grill & Burgers, home">
         <span>VicAnn</span>
         <img src="burger/logo.webp" alt="" width="171" height="200">
         <span>Grill</span>
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Browse</button>
       <nav id="site-nav" aria-label="Main">
-        <a href="#hero">Home</a>
-        <a href="#menu">Menu</a>
-        <a href="#specials">Specials</a>
-        <a href="#about">Our story</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#contact">Visit</a>
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="combos.html">Combos</a>
+        <a href="story.html">Our story</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="visit.html">Visit</a>
         <button class="install" type="button" hidden>Install app</button>
       </nav>
+      <button class="theme" type="button" aria-label="Dark theme" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g>
+        </svg>
+      </button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Browse</button>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <!-- HERO -->
     <section id="hero" class="hero">
       <div class="stage">
@@ -86,61 +97,81 @@
           <p class="sub" aria-hidden="true">Grill & Burgers</p>
           <div class="hero-text">
             <p>Handcrafted burgers and legendary sides, fresh off the grill every day from 11am.</p>
-            <a class="btn btn-dark" href="#menu">View menu</a>
+            <a class="btn btn-dark" href="menu.html">View menu</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- MENU -->
+    <!-- FAVORITES -->
     <section id="menu" class="section">
       <div class="wrap">
-        <div class="menu-head">
-          <h2>Menu</h2>
-          <div class="filters" role="group" aria-label="Filter the menu">
-            <button type="button" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" data-filter="classic" aria-pressed="false">Classic</button>
-            <button type="button" data-filter="spicy" aria-pressed="false">Spicy</button>
-            <button type="button" data-filter="vegan" aria-pressed="false">Vegan</button>
-            <button type="button" data-filter="sides" aria-pressed="false">Sides</button>
+        <div class="section-head">
+          <h2>Favorites off the grill</h2>
+          <div class="arrows" hidden>
+            <button type="button" data-step="-1" aria-label="Back"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+            <button type="button" data-step="1" aria-label="Next"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
           </div>
         </div>
-
-        <div class="menu-grid">
-          <article class="item classic">
-            <div class="photo"><img src="doublecheeseburger.jpeg" alt="Double cheeseburger with melted cheddar running down two patties" width="626" height="626" loading="lazy"></div>
+        <div class="row" tabindex="0" role="group" aria-label="Favorite dishes">
+          <article class="item">
+            <div class="photo"><img src="photos/double-cheese.webp" alt="Double cheeseburger with pickles and dripping cheddar" width="720" height="576" loading="lazy"></div>
             <div class="item-text">
               <h3>Double Cheese Deluxe</h3>
               <span class="price">GH₵130</span>
               <p>Two patties, melted cheddar, house pickles, secret sauce.</p>
             </div>
           </article>
-          <article class="item spicy">
-            <div class="photo"><img src="spicyburger.jpeg" alt="Steaming crispy burger on a board with red chillies" width="736" height="1288" loading="lazy" style="object-position:50% 62%"></div>
+          <article class="item">
+            <div class="photo"><img src="photos/firecracker.webp" alt="Spicy chicken burger with melted cheese and slaw" width="720" height="576" loading="lazy"></div>
             <div class="item-text">
               <h3>Firecracker</h3>
               <span class="price">GH₵110</span>
               <p>Pepper-jack, chili mayo, jalapeño slaw. For those who like it hot.</p>
             </div>
           </article>
-          <article class="item vegan">
-            <div class="photo"><img src="veganburger.jpeg" alt="Green plant-based burger with cucumber, red onion and leaves" width="736" height="1035" loading="lazy"></div>
+          <article class="item">
+            <div class="photo"><img src="photos/classic.webp" alt="Burger with lettuce, tomato and melting sauce on a wooden board" width="720" height="576" loading="lazy"></div>
+            <div class="item-text">
+              <h3>VicAnn Classic</h3>
+              <span class="price">GH₵100</span>
+              <p>Flame-grilled patty, lettuce, tomato, onion, house sauce.</p>
+            </div>
+          </article>
+          <article class="item">
+            <div class="photo"><img src="photos/crispy-wings.webp" alt="Crispy chicken wings beside a bowl of hot sauce" width="720" height="576" loading="lazy"></div>
+            <div class="item-text">
+              <h3>Crispy Wings</h3>
+              <span class="price">GH₵60</span>
+              <p>Six wings, fried crisp, with hot sauce for dipping.</p>
+            </div>
+          </article>
+          <article class="item" data-tags="vegan">
+            <div class="photo"><img src="photos/garden-stack.webp" alt="Plant-based burger with avocado, tomato and arugula" width="720" height="576" loading="lazy"></div>
             <div class="item-text">
               <h3>Garden Stack</h3>
               <span class="price">GH₵100</span>
               <p>Vegan. Grilled plant patty, smoky aioli, avocado, arugula.</p>
             </div>
           </article>
-          <article class="item sides">
-            <div class="photo"><img src="fries.jpeg" alt="Fries piled high with melted cheese" width="736" height="1104" loading="lazy" style="object-position:50% 45%"></div>
+          <article class="item">
+            <div class="photo"><img src="photos/loaded-fries.webp" alt="A tray of loaded fries topped with sausage and a fried egg" width="720" height="576" loading="lazy"></div>
             <div class="item-text">
-              <h3>Crispy Fries</h3>
-              <span class="price">GH₵40</span>
-              <p>Golden, salted, addictive.</p>
+              <h3>Loaded Fries</h3>
+              <span class="price">GH₵90</span>
+              <p>Fries with sliced sausage, herbs, sauce and a fried egg.</p>
             </div>
           </article>
-          <article class="item sides">
-            <div class="photo"><img src="onionrings.jpeg" alt="A tower of golden onion rings" width="736" height="946" loading="lazy" style="object-position:50% 55%"></div>
+          <article class="item">
+            <div class="photo"><img src="photos/chocolate-shake.webp" alt="Chocolate shake in a jar topped with whipped cream" width="720" height="576" loading="lazy"></div>
+            <div class="item-text">
+              <h3>Chocolate Shake</h3>
+              <span class="price">GH₵50</span>
+              <p>Thick chocolate, whipped cream, chocolate dust.</p>
+            </div>
+          </article>
+          <article class="item">
+            <div class="photo"><img src="photos/onion-rings.webp" alt="A plate of golden onion rings with a dip" width="720" height="576" loading="lazy"></div>
             <div class="item-text">
               <h3>Onion Rings</h3>
               <span class="price">GH₵45</span>
@@ -148,83 +179,76 @@
             </div>
           </article>
         </div>
+        <p><a class="more" href="menu.html">See the full menu</a></p>
       </div>
     </section>
 
-    <!-- SPECIALS -->
+    <!-- COMBO -->
     <section id="specials" class="section">
       <div class="wrap">
-        <div class="special">
-          <div class="photo"><img src="burger_month.jpeg" alt="The Didi Good Combo: a burger, a basket of fries and a cold drink" width="736" height="977" loading="lazy"></div>
+        <div class="special reveal">
+          <div class="photo"><img src="photos/combo.webp" alt="A cheeseburger beside a cup of thick-cut fries" width="1200" height="900" loading="lazy"></div>
           <div class="info">
             <p class="tag">Burger of the month</p>
             <h2>Didi Good Combo</h2>
             <p>Smoked brisket patty, caramelized onions, smoked gouda and mole butter, with fries and a cold drink.</p>
             <p class="price">GH₵170</p>
-            <a class="btn btn-cheddar" href="tel:+233593827862">Call to order</a>
+            <a class="btn btn-cheddar" href="combos.html">See all combos</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT -->
+    <!-- STORY -->
     <section id="about" class="section">
-      <div class="wrap about">
-        <div class="photo"><img src="flamegrill.jpeg" alt="Tongs turning meat on a charcoal grill as flames leap up" width="1000" height="1334" loading="lazy"></div>
-        <div>
+      <div class="wrap split">
+        <div class="photo reveal"><img src="photos/flames.webp" alt="Flames rising from glowing coals through a grill" width="1000" height="1250" loading="lazy"></div>
+        <div class="reveal">
           <h2>From one food truck to a community favorite</h2>
-          <p>VicAnn was born from late-night cravings and backyard barbecues, and grew from a single food truck into the place the neighborhood comes back to.</p>
-          <p>We source local meats, toast our buns, and believe in flame, patience, and seasoning that sings.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- GALLERY -->
-    <section id="gallery" class="section">
-      <div class="wrap">
-        <h2>Gallery</h2>
-        <div class="gallery-grid">
-          <div class="photo"><img src="team.jpeg" alt="Cooks at work in the kitchen" width="736" height="788" loading="lazy"></div>
-          <div class="photo"><img src="grilledsteak.jpeg" alt="Sliced grilled steak on a wooden board" width="1200" height="675" loading="lazy"></div>
-          <div class="photo"><img src="buns.jpeg" alt="Golden sesame buns" width="736" height="736" loading="lazy"></div>
-          <div class="photo"><img src="plating.jpeg" alt="A cheeseburger on a round wooden board" width="736" height="736" loading="lazy"></div>
-          <div class="photo"><img src="shake.jpeg" alt="An iced chocolate shake" width="736" height="736" loading="lazy"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="contact">
-      <div class="wrap">
-        <h2>Visit us</h2>
-        <div class="contact-grid">
-          <div>
-            <h3>Find us</h3>
-            <p>123 Angel FM, Adoato</p>
-            <p><a href="https://www.google.com/maps/search/?api=1&query=Angel+FM+Adoato" target="_blank" rel="noopener">Get directions</a></p>
-          </div>
-          <div>
-            <h3>Hours</h3>
-            <p>Open daily, 11am to 11pm</p>
-            <p class="status" hidden></p>
-          </div>
-          <div>
-            <h3>Order or ask</h3>
-            <p><a href="tel:+233593827862">059 382 7862</a></p>
-            <p><a href="mailto:VicAnnGrill@gmail.com">VicAnnGrill@gmail.com</a></p>
-            <!-- Placeholder handle: replace with the real one and link it -->
-            <p>@vicanngrill</p>
-          </div>
+          <p>VicAnn was born from late-night cravings and backyard barbecues. We believe in flame, patience, and seasoning that sings.</p>
+          <a class="btn btn-solid" href="story.html">Read our story</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer id="contact">
     <div class="wrap">
-      <span>&copy; <span class="year">2026</span> VicAnn Grill & Burgers</span>
-      <button class="install" type="button" hidden>Install app</button>
-      <a href="#hero">Back to top</a>
+      <div class="foot-grid">
+        <div>
+          <p class="foot-name">VicAnn Grill & Burgers</p>
+          <p>Handcrafted burgers and legendary sides, fresh off the grill.</p>
+        </div>
+        <div>
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="combos.html">Combos</a></li>
+            <li><a href="story.html">Our story</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="visit.html">Visit</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Find us</h2>
+          <p>123 Angel FM, Adoato</p>
+          <p>Open daily, 11am to 11pm</p>
+          <p class="status" hidden></p>
+          <p><a href="https://www.google.com/maps/search/?api=1&query=Angel+FM+Adoato" target="_blank" rel="noopener">Get directions</a></p>
+        </div>
+        <div>
+          <h2>Order or ask</h2>
+          <p><a href="tel:+233593827862">059 382 7862</a></p>
+          <p><a href="mailto:VicAnnGrill@gmail.com">VicAnnGrill@gmail.com</a></p>
+          <!-- Placeholder handle: replace with the real one and link it -->
+          <p>@vicanngrill</p>
+        </div>
+      </div>
+      <div class="foot-end">
+        <span>&copy; <span class="year">2026</span> VicAnn Grill & Burgers</span>
+        <button class="install" type="button" hidden>Install app</button>
+      </div>
     </div>
   </footer>
 

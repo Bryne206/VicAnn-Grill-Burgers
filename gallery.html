@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | VicAnn Grill & Burgers</title>
+  <meta name="description" content="Burgers, flames and good company at VicAnn Grill & Burgers.">
+  <meta name="theme-color" content="#ffb81c">
+  <meta property="og:title" content="Gallery | VicAnn Grill & Burgers">
+  <meta property="og:description" content="Burgers, flames and good company at VicAnn Grill & Burgers.">
+  <meta property="og:image" content="https://vicann-grill-burgers.vercel.app/photos/combo.webp">
+  <link rel="icon" href="burger/logo.webp" type="image/webp">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="VicAnn Grill">
+  <script>
+    const root = document.documentElement;
+    root.classList.add('js');
+    // Light or dark is set before anything is drawn, so the page never flashes
+    let theme;
+    try { theme = localStorage.getItem('theme'); } catch {}
+    root.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="vicAnn_Grill.css">
+  <script src="vicAnn_Grill.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="site-header">
+    <div class="nav">
+      <a class="brand" href="index.html" aria-label="VicAnn Grill & Burgers, home">
+        <span>VicAnn</span>
+        <img src="burger/logo.webp" alt="" width="171" height="200">
+        <span>Grill</span>
+      </a>
+      <nav id="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="combos.html">Combos</a>
+        <a href="story.html">Our story</a>
+        <a href="gallery.html" aria-current="page">Gallery</a>
+        <a href="visit.html">Visit</a>
+        <button class="install" type="button" hidden>Install app</button>
+      </nav>
+      <button class="theme" type="button" aria-label="Dark theme" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g>
+        </svg>
+      </button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Browse</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Gallery</h1>
+        <p>Tap a photo to see it larger.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="gallery-grid">
+          <button class="photo reveal" type="button" aria-label="Open photo: Double Cheese Deluxe"><img src="photos/double-cheese.webp" alt="Double Cheese Deluxe" width="720" height="576" loading="lazy"></button>
+          <button class="photo reveal" type="button" aria-label="Open photo: Coals ready for the first patties"><img src="photos/flames.webp" alt="Coals ready for the first patties" width="1000" height="1250" loading="lazy"></button>
+          <button class="photo reveal" type="button" aria-label="Open photo: Burger and fries on the board"><img src="photos/board.webp" alt="Burger and fries on the board" width="1100" height="733" loading="lazy"></button>
+          <button class="photo reveal" type="button" aria-label="Open photo: Crispy chicken, stacked high"><img src="photos/tower.webp" alt="Crispy chicken, stacked high" width="900" height="1125" loading="lazy"></button>
+          <button class="photo reveal" type="button" aria-label="Open photo: Cheese & Herb Fries"><img src="photos/herb-fries.webp" alt="Cheese & Herb Fries" width="720" height="576" loading="lazy"></button>
+          <button class="photo reveal" type="button" aria-label="Open photo: Good company"><img src="photos/friends.webp" alt="Good company" width="1200" height="900" loading="lazy"></button>
+          <button class="photo reveal" type="button" aria-label="Open photo: Chocolate Shake"><img src="photos/chocolate-shake.webp" alt="Chocolate Shake" width="720" height="576" loading="lazy"></button>
+          <button class="photo reveal" type="button" aria-label="Open photo: In the kitchen"><img src="photos/chef.webp" alt="In the kitchen" width="900" height="1125" loading="lazy"></button>
+          <button class="photo reveal" type="button" aria-label="Open photo: The grill after dark"><img src="photos/grill-night.webp" alt="The grill after dark" width="1100" height="733" loading="lazy"></button>
+          <button class="photo reveal" type="button" aria-label="Open photo: Ready to eat"><img src="photos/hand.webp" alt="Ready to eat" width="900" height="1125" loading="lazy"></button>
+          <button class="photo reveal" type="button" aria-label="Open photo: Sticky Wings"><img src="photos/sticky-wings.webp" alt="Sticky Wings" width="720" height="576" loading="lazy"></button>
+          <button class="photo reveal" type="button" aria-label="Open photo: Patties on the grill"><img src="photos/patties.webp" alt="Patties on the grill" width="1100" height="825" loading="lazy"></button>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="viewer" aria-label="Photo">
+      <img alt="">
+      <p></p>
+      <form method="dialog"><button class="btn btn-cheddar">Close</button></form>
+    </dialog>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <p class="foot-name">VicAnn Grill & Burgers</p>
+          <p>Handcrafted burgers and legendary sides, fresh off the grill.</p>
+        </div>
+        <div>
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="combos.html">Combos</a></li>
+            <li><a href="story.html">Our story</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="visit.html">Visit</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Find us</h2>
+          <p>123 Angel FM, Adoato</p>
+          <p>Open daily, 11am to 11pm</p>
+          <p class="status" hidden></p>
+          <p><a href="https://www.google.com/maps/search/?api=1&query=Angel+FM+Adoato" target="_blank" rel="noopener">Get directions</a></p>
+        </div>
+        <div>
+          <h2>Order or ask</h2>
+          <p><a href="tel:+233593827862">059 382 7862</a></p>
+          <p><a href="mailto:VicAnnGrill@gmail.com">VicAnnGrill@gmail.com</a></p>
+          <!-- Placeholder handle: replace with the real one and link it -->
+          <p>@vicanngrill</p>
+        </div>
+      </div>
+      <div class="foot-end">
+        <span>&copy; <span class="year">2026</span> VicAnn Grill & Burgers</span>
+        <button class="install" type="button" hidden>Install app</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- iPhone and iPad have no install prompt, so show the two taps instead -->
+  <dialog class="install-help" aria-labelledby="install-title">
+    <h2 id="install-title">Add VicAnn to your home screen</h2>
+    <ol>
+      <li>Tap the Share button in your browser.</li>
+      <li>Choose “Add to Home Screen”, then “Add”.</li>
+    </ol>
+    <form method="dialog"><button class="btn btn-dark">Got it</button></form>
+  </dialog>
+</body>
+</html>
