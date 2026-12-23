@@ -16,8 +16,8 @@
     { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Menu", "url": "/#menu" },
-    { "name": "Visit us", "url": "/#contact" }
+    { "name": "Menu", "url": "/menu.html" },
+    { "name": "Visit us", "url": "/visit.html" }
   ],
   "screenshots": [
     { "src": "/icons/screen-phone.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "VicAnn Grill & Burgers on a phone" },

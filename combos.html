@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Combos | VicAnn Grill & Burgers</title>
+  <meta name="description" content="The Didi Good Combo, lunch boxes and a table for four at VicAnn Grill & Burgers, Adoato.">
+  <meta name="theme-color" content="#ffb81c">
+  <meta property="og:title" content="Combos | VicAnn Grill & Burgers">
+  <meta property="og:description" content="The Didi Good Combo, lunch boxes and a table for four at VicAnn Grill & Burgers, Adoato.">
+  <meta property="og:image" content="https://vicann-grill-burgers.vercel.app/photos/combo.webp">
+  <link rel="icon" href="burger/logo.webp" type="image/webp">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="VicAnn Grill">
+  <script>
+    const root = document.documentElement;
+    root.classList.add('js');
+    // Light or dark is set before anything is drawn, so the page never flashes
+    let theme;
+    try { theme = localStorage.getItem('theme'); } catch {}
+    root.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="vicAnn_Grill.css">
+  <script src="vicAnn_Grill.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="site-header">
+    <div class="nav">
+      <a class="brand" href="index.html" aria-label="VicAnn Grill & Burgers, home">
+        <span>VicAnn</span>
+        <img src="burger/logo.webp" alt="" width="171" height="200">
+        <span>Grill</span>
+      </a>
+      <nav id="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="combos.html" aria-current="page">Combos</a>
+        <a href="story.html">Our story</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="visit.html">Visit</a>
+        <button class="install" type="button" hidden>Install app</button>
+      </nav>
+      <button class="theme" type="button" aria-label="Dark theme" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g>
+        </svg>
+      </button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Browse</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Combos</h1>
+        <p>Order together and pay less than you would for each dish on its own.</p>
+      </div>
+    </section>
+
+    <section id="specials" class="section">
+      <div class="wrap">
+        <div class="special reveal">
+          <div class="photo"><img src="photos/combo.webp" alt="A cheeseburger beside a cup of thick-cut fries" width="1200" height="900" loading="lazy"></div>
+          <div class="info">
+            <p class="tag">Burger of the month</p>
+            <h2>Didi Good Combo</h2>
+            <p>Smoked brisket patty, caramelized onions, smoked gouda and mole butter, with fries and a cold drink.</p>
+            <p class="price">GH₵170</p>
+            <a class="btn btn-cheddar" href="tel:+233593827862">Call to order</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="menu-grid three">
+          <article class="item reveal">
+            <div class="photo"><img src="photos/chicken-combo.webp" alt="Fried chicken burger with slaw and fries on a wooden plate" width="720" height="576" loading="lazy"></div>
+            <div class="item-text">
+              <h2>Crispy Chicken Combo</h2>
+              <span class="price">GH₵150</span>
+              <p>A Crispy Chicken burger with fries and a Mint Lemonade.</p>
+            </div>
+          </article>
+          <article class="item reveal">
+            <div class="photo"><img src="photos/lunch-box.webp" alt="Two takeaway boxes with burgers and fries" width="720" height="576" loading="lazy"></div>
+            <div class="item-text">
+              <h2>Lunch Box</h2>
+              <span class="price">GH₵125</span>
+              <p>A VicAnn Classic and Crispy Fries, boxed to take away.</p>
+            </div>
+          </article>
+          <article class="item reveal">
+            <div class="photo"><img src="photos/table.webp" alt="Friends sharing burgers and fries around a table" width="720" height="576" loading="lazy"></div>
+            <div class="item-text">
+              <h2>Table for Four</h2>
+              <span class="price">GH₵550</span>
+              <p>Four VicAnn Classics, two Crispy Fries, Onion Rings and four Mint Lemonades.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <p class="foot-name">VicAnn Grill & Burgers</p>
+          <p>Handcrafted burgers and legendary sides, fresh off the grill.</p>
+        </div>
+        <div>
+          <h2>Pages</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="combos.html">Combos</a></li>
+            <li><a href="story.html">Our story</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="visit.html">Visit</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Find us</h2>
+          <p>123 Angel FM, Adoato</p>
+          <p>Open daily, 11am to 11pm</p>
+          <p class="status" hidden></p>
+          <p><a href="https://www.google.com/maps/search/?api=1&query=Angel+FM+Adoato" target="_blank" rel="noopener">Get directions</a></p>
+        </div>
+        <div>
+          <h2>Order or ask</h2>
+          <p><a href="tel:+233593827862">059 382 7862</a></p>
+          <p><a href="mailto:VicAnnGrill@gmail.com">VicAnnGrill@gmail.com</a></p>
+          <!-- Placeholder handle: replace with the real one and link it -->
+          <p>@vicanngrill</p>
+        </div>
+      </div>
+      <div class="foot-end">
+        <span>&copy; <span class="year">2026</span> VicAnn Grill & Burgers</span>
+        <button class="install" type="button" hidden>Install app</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- iPhone and iPad have no install prompt, so show the two taps instead -->
+  <dialog class="install-help" aria-labelledby="install-title">
+    <h2 id="install-title">Add VicAnn to your home screen</h2>
+    <ol>
+      <li>Tap the Share button in your browser.</li>
+      <li>Choose “Add to Home Screen”, then “Add”.</li>
+    </ol>
+    <form method="dialog"><button class="btn btn-dark">Got it</button></form>
+  </dialog>
+</body>
+</html>

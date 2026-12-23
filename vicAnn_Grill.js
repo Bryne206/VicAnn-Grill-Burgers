@@ -5,16 +5,38 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
+  /* Light and dark theme. The first choice is made in the page head, before anything is drawn. */
+  const root = document.documentElement;
+  const header = $('.site-header');
+  const themeColor = $('meta[name="theme-color"]');
+  const themeButton = $('.theme');
+  // Match the phone's status bar to the header
+  const paintStatusBar = () => {
+    if (root.classList.contains('loading')) return;
+    themeColor.content = getComputedStyle(header).getPropertyValue('--head').trim();
+  };
+  const markTheme = () => {
+    themeButton.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+    paintStatusBar();
+  };
+  markTheme();
+  themeButton.addEventListener('click', () => {
+    const swap = () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      markTheme();
+      try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+    };
+    if (document.startViewTransition && !calm) document.startViewTransition(swap);
+    else swap();
+  });
+
   /* Loading, in the installed app only: the grill bars light up one by one as the hero gets ready,
      then widen until they become the yellow of the homepage */
-  const root = document.documentElement;
   const loader = $('.loader');
-  const installed = root.classList.contains('app');
-  if (!installed) loader.remove();
-  else {
+  const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (loader && !root.classList.contains('loading')) loader.remove();
+  else if (loader) {
     const bars = $$('.bar', loader).reverse(); // the fire is below, so the lowest bar lights first
-    const theme = $('meta[name="theme-color"]');
-    const cheddar = theme.content;
     const waits = [
       ...$$('.layer').map(img => img.decode()),
       document.fonts.load('1em Shrikhand'),
@@ -23,10 +45,10 @@
     const shortest = calm ? 300 : 1500, longest = 7000;
     let ready = 0;
     waits.forEach(w => w.catch(() => {}).then(() => { ready++; }));
-    theme.content = '#1e1410';
+    themeColor.content = '#1e1410';
 
     const openUp = () => {
-      theme.content = cheddar;
+      themeColor.content = '#ffb81c';
       loader.classList.add('open');
       setTimeout(() => {
         root.classList.remove('loading');
@@ -45,11 +67,13 @@
     };
     requestAnimationFrame(heatUp);
   }
+  // Coming back to the homepage should not play it again
+  if (installed) sessionStorage.setItem('opened', '1');
 
   /* Hero: scrolling takes the burger apart, layer by layer */
   const hero = $('.hero');
   const parts = $$('.part');
-  if (!calm) {
+  if (hero && !calm) {
     let shown = 0, target = 0, ticking = false;
     const step = () => {
       shown += (target - shown) * 0.14;
@@ -71,29 +95,21 @@
     onScroll();
   }
 
-  /* Header: current section */
-  const nav = $('#site-nav');
-  const links = $$('a', nav);
-  const toggle = $('.nav-toggle');
-  const header = $('.site-header');
-  const sections = links.map(a => $(a.getAttribute('href')));
-  const markSection = () => {
-    let current = 0;
-    sections.forEach((s, i) => {
-      if (s.getBoundingClientRect().top <= innerHeight * 0.4) current = i;
-    });
-    // The last section is too short to reach the line above, so use the page end
-    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) current = sections.length - 1;
-    links.forEach((a, i) => {
-      a.classList.toggle('active', i === current);
-      if (i === current) a.setAttribute('aria-current', 'true');
-      else a.removeAttribute('aria-current');
-    });
-  };
-  addEventListener('scroll', markSection, { passive: true });
-  addEventListener('resize', markSection);
-  markSection();
+  /* In the dark theme the header turns dark once the yellow hero has gone by */
+  if (hero) {
+    const passHero = () => {
+      const past = hero.getBoundingClientRect().bottom <= header.offsetHeight;
+      if (past === header.classList.contains('past')) return;
+      header.classList.toggle('past', past);
+      paintStatusBar();
+    };
+    addEventListener('scroll', passHero, { passive: true });
+    passHero();
+  }
 
+  /* Phone navigation */
+  const nav = $('#site-nav');
+  const toggle = $('.nav-toggle');
   const setNav = open => {
     nav.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', open);
@@ -101,6 +117,8 @@
   };
   toggle.addEventListener('click', () => setNav(!nav.classList.contains('open')));
   nav.addEventListener('click', e => { if (e.target.closest('a')) setNav(false); });
+  // Going back can restore this page with the navigation still open
+  addEventListener('pageshow', e => { if (e.persisted) setNav(false); });
   addEventListener('keydown', e => {
     if (e.key === 'Escape' && nav.classList.contains('open')) { setNav(false); toggle.focus(); }
   });
@@ -137,29 +155,116 @@
     img.addEventListener('error', show);
   });
 
-  /* Menu filters */
-  const items = $$('.menu-grid .item');
-  const buttons = $$('.filters button');
-  const applyFilter = f => {
-    items.forEach(it => { it.hidden = f !== 'all' && !it.classList.contains(f); });
-  };
-  buttons.forEach(btn => btn.addEventListener('click', () => {
-    buttons.forEach(b => b.setAttribute('aria-pressed', b === btn));
-    const run = () => applyFilter(btn.dataset.filter);
-    if (!document.startViewTransition || calm) return run();
-    // Names exist only while filtering, so the fixed header stays on top otherwise
-    items.forEach((it, i) => { it.style.viewTransitionName = `dish-${i}`; });
-    header.style.viewTransitionName = 'site-header';
-    document.startViewTransition(run).finished.finally(() => {
-      items.forEach(it => { it.style.viewTransitionName = ''; });
-      header.style.viewTransitionName = '';
+  /* Content eases in as it is reached */
+  const arrive = new IntersectionObserver(entries => {
+    entries.filter(en => en.isIntersecting).forEach((en, i) => {
+      en.target.style.setProperty('--wait', `${Math.min(i, 5) * 0.07}s`);
+      en.target.classList.add('in');
+      arrive.unobserve(en.target);
     });
-  }));
+  }, { rootMargin: '0px 0px -6%' });
+  $$('.reveal').forEach(el => arrive.observe(el));
+
+  /* Favorites: arrows for people without a touchscreen */
+  const row = $('.row');
+  if (row) {
+    const arrows = $('.arrows');
+    const steps = $$('button', arrows);
+    const mark = () => {
+      steps[0].disabled = row.scrollLeft < 4;
+      steps[1].disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 4;
+    };
+    arrows.hidden = false;
+    steps.forEach(b => b.addEventListener('click', () => {
+      row.scrollBy({ left: b.dataset.step * row.clientWidth * 0.7, behavior: calm ? 'auto' : 'smooth' });
+    }));
+    row.addEventListener('scroll', mark, { passive: true });
+    addEventListener('resize', mark);
+    mark();
+  }
+
+  /* Menu filters. A link such as menu.html#vegan opens the menu already filtered. */
+  const buttons = $$('.filters button');
+  if (buttons.length) {
+    const groups = $$('.group');
+    const applyFilter = f => {
+      buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === f));
+      groups.forEach(g => {
+        const whole = f === 'all' || g.dataset.group === f;
+        const items = $$('.item', g);
+        items.forEach(it => {
+          it.hidden = !whole && it.dataset.tags !== f;
+          it.classList.add('in');
+        });
+        g.hidden = items.every(it => it.hidden);
+      });
+    };
+    buttons.forEach(btn => btn.addEventListener('click', () => {
+      const run = () => applyFilter(btn.dataset.filter);
+      if (document.startViewTransition && !calm) document.startViewTransition(run);
+      else run();
+    }));
+    const asked = () => {
+      const f = location.hash.slice(1);
+      if (buttons.some(b => b.dataset.filter === f)) applyFilter(f);
+    };
+    addEventListener('hashchange', asked);
+    asked();
+  }
+
+  /* Gallery: a photo grows out of the page, and shrinks back into it */
+  const viewer = $('.viewer');
+  if (viewer) {
+    const big = $('img', viewer);
+    let from = null;
+    const morph = (start, end, change) => {
+      if (!document.startViewTransition || calm) return change();
+      start.style.viewTransitionName = 'photo';
+      document.startViewTransition(() => {
+        start.style.viewTransitionName = '';
+        change();
+        end.style.viewTransitionName = 'photo';
+      }).finished.finally(() => { end.style.viewTransitionName = ''; });
+    };
+    const close = () => morph(big, from, () => { viewer.close(); from.closest('button').focus({ preventScroll: true }); });
+    $$('.gallery-grid button').forEach(b => b.addEventListener('click', () => {
+      from = $('img', b);
+      big.src = from.src;
+      big.alt = from.alt;
+      big.width = from.width;
+      big.height = from.height;
+      $('p', viewer).textContent = from.alt;
+      big.decode().catch(() => {}).then(() => morph(from, big, () => viewer.showModal()));
+    }));
+    viewer.addEventListener('cancel', e => { e.preventDefault(); close(); });
+    viewer.addEventListener('click', e => {
+      if (e.target === big) return;
+      e.preventDefault();
+      close();
+    });
+  }
+
+  /* Booking: there is no server, so this writes the email for the guest to send */
+  const book = $('.book');
+  if (book) {
+    const now = new Date();
+    book.elements.date.min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    book.addEventListener('submit', e => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(book));
+      const lines = [
+        `Name: ${d.name}`, `Phone: ${d.phone}`, `Date: ${d.date}`, `Time: ${d.time}`,
+        `People: ${d.people}`, `What for: ${d.reason}`, d.notes && `Notes: ${d.notes}`
+      ].filter(Boolean);
+      location.href = `mailto:VicAnnGrill@gmail.com?subject=${encodeURIComponent(`Table for ${d.people} on ${d.date}`)}&body=${encodeURIComponent(lines.join('\n'))}`;
+    });
+  }
 
   /* Opening hours, in Ghana time */
   const hour = +new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Africa/Accra' }).format(new Date());
-  const status = $('.status');
-  status.textContent = hour >= 11 && hour < 23 ? 'We’re open now.' : 'Closed right now.';
-  status.hidden = false;
+  $$('.status').forEach(s => {
+    s.textContent = hour >= 11 && hour < 23 ? 'We’re open now.' : 'Closed right now.';
+    s.hidden = false;
+  });
   $('.year').textContent = new Date().getFullYear();
 })();
