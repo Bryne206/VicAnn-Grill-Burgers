@@ -30,6 +30,11 @@
     else swap();
   });
 
+  /* iPhones ignore the zoom limit in the viewport tag, so pinching is stopped here */
+  ['gesturestart', 'gesturechange'].forEach(type => {
+    document.addEventListener(type, e => e.preventDefault(), { passive: false });
+  });
+
   /* Loading, in the installed app only: the grill bars light up one by one as the hero gets ready,
      then widen until they become the yellow of the homepage */
   const loader = $('.loader');
@@ -72,6 +77,7 @@
 
   /* Hero: scrolling takes the burger apart, layer by layer */
   const hero = $('.hero');
+  const stage = $('.stage');
   const parts = $$('.part');
   if (hero && !calm) {
     let shown = 0, target = 0, ticking = false;
@@ -87,7 +93,8 @@
       if (ticking) requestAnimationFrame(step);
     };
     const onScroll = () => {
-      target = clamp(scrollY / (hero.offsetHeight - innerHeight));
+      // Measured against the stage, because the window height changes as a phone hides its address bar
+      target = clamp(scrollY / (hero.offsetHeight - stage.offsetHeight));
       if (!ticking) { ticking = true; requestAnimationFrame(step); }
     };
     addEventListener('scroll', onScroll, { passive: true });
